@@ -1,0 +1,131 @@
+# BareCut: context for continuing the work
+
+Last updated 20 December 2026, at version 0.9 (build 10). Update this file whenever a decision, a version or a next step changes.
+
+## 1. What BareCut is
+
+A small, local-only screen and camera recorder for Mac. Windows comes later. It is for people who find Loom too much: press record, talk, stop, and the video is on the Desktop. It is free, with no account and no cloud. A one-time price for extras may come later.
+
+- Product requirements: `docs/PRD.md`
+- Screens: `docs/mockups/BareCut mockups.html`
+- Launch film: `docs/launch-video/BareCut launch film.mp4`
+
+## 2. Product rules (already decided)
+
+- **Keep it simple.** One choice at a time, and never many options. New settings need a very good reason.
+- **The app being recorded must keep working normally.** BareCut never takes a click, a key or the typing cursor.
+- **BareCut's own buttons never appear in the video.** Only the pen's lines do.
+- **The name is BareCut**, one word. Video files are still called `Bare Cut 19 Dec 7.33 PM.mp4`.
+- **Logo:** a solid red circle inside a clean white ring, on black. Main red is #FF3B30.
+- **Screen only never turns the camera on.**
+- **Window means the whole window** the person sees, not a piece of it.
+- **Video size:** only Normal and Small.
+- **Shortcuts are fixed,** with no setting: pen Control + Command + G, switch Control + Command + E, Esc turns the pen off. They work only while recording.
+- **Side by side** shows two cards on a soft background.
+- **System sound** is off until the person turns it on, and gets quieter while they talk.
+- **Always there:** a normal app in Applications and the Dock, which can open when the Mac starts. No Terminal for users.
+- **Saving:** Desktop by default. Delete moves the video to the Trash.
+- **Words in the app** are short and plain.
+
+## 3. How to build and release
+
+| Step | How |
+| --- | --- |
+| Build and install on this Mac | Double-click `Build BareCut.command`. It writes `build.log`, installs to `/Applications`, opens the app, and copies the app's log to `app.log` while BareCut is open |
+| Make the file for friends | Double-click `Make BareCut for friends.command`. It makes `BareCut.dmg` for Apple and Intel Macs, and writes `friends.log` |
+| New version | Raise `CFBundleShortVersionString` and `CFBundleVersion` in `Info.plist` |
+| Share a version | Attach `BareCut.dmg` to a GitHub Release. Do not commit it |
+
+There is no Xcode project. The scripts call `swiftc` directly on `Sources/*.swift`, with macOS 14 as the oldest supported version and Swift 5 mode.
+
+The app is signed without an Apple account (ad-hoc), with a fixed identity rule: `identifier "app.barecut.mac"`. Because of that rule, macOS keeps the permissions after each rebuild. Keep the identifier the same. Switching to an Apple Developer ID will probably ask for the permissions once more.
+
+## 4. How the code works
+
+Plain Swift and AppKit. No outside libraries.
+
+| File | What it does |
+| --- | --- |
+| `main.swift` | Starts the app |
+| `AppController.swift` | Ties everything together: icon, menu, start, stop, pen, switch, pause, preview, login, quitting. Four states: idle, starting, recording, saving |
+| `Recorder.swift` | Takes pictures and sound from macOS, lifts the voice, writes the file. `Saver`, in the same file, makes the MP4 and rescues unfinished videos |
+| `Mixer.swift` | Joins the microphone and the Mac's sound into one stereo track |
+| `Painter.swift` | Camera feed, face position, and joining screen and camera into one picture on the graphics chip |
+| `Stage.swift` | The live camera on screen, the "Your video" preview, moving and resizing, and the pen |
+| `Panels.swift` | Menu, recording strip, area and window pickers, messages, the preview in the corner |
+| `Player.swift` | The video window: play, trim, done, delete, share |
+| `HotKeys.swift` | The shortcuts |
+| `Support.swift` | Log, settings, folders, windows, microphones, cameras, opening at login, heat notes |
+
+**How a recording runs**
+
+1. ScreenCaptureKit sends the screen at 30 pictures a second, with our own app left out. Only the pen's window is let back in.
+2. AVFoundation sends the camera and the microphone. The microphone's times are moved onto the Mac's main clock.
+3. 30 times a second, `Painter` makes one finished picture, and AVAssetWriter adds it to a `.mov` in `~/Library/Application Support/BareCut/Working`. That file stays usable after a crash, because a piece is closed every 2 seconds.
+4. On stop, the file becomes an MP4 without losing quality, and the working file is removed.
+5. When BareCut opens, it finishes any working file that was left behind.
+
+**Sound**
+
+- The voice is lifted to a steady level, and the room stays quiet when nobody talks.
+- With System sound on, both sounds go into one track, because most players play only the first track.
+- The Mac's sound is at 90%, and 20% while the person talks. It comes back about a second after the last word.
+- In Window mode, only that app's sound is recorded.
+
+## 5. Problems already solved (do not bring them back)
+
+| Problem | Cause and fix |
+| --- | --- |
+| The app froze after pressing stop | The screen stream broke at the same moment (error -3805) and macOS never answered. Now nothing changes the stream once a stop begins, and every wait has a time limit (`waitAtMost`) |
+| "Stop Sharing" in the Mac's menu showed a warning | Error -3817 means the person stopped it. It is treated as a normal stop |
+| Window mode picked only a part of full-screen Chrome | Chrome is made of several windows. `Windows.whole` joins them |
+| Camera settings closed our menu | Clicks on the top bar and Control Center no longer close it |
+| Presenter Overlay showed a grey picture | While it is on, our own camera steps back |
+| Option + Command + G also opened another app's search | The shortcuts now use Control + Command |
+| Resizing the small screen went backwards | Dragging ignored which side it was on |
+| A clear sheet over the whole screen cost power | The pen's window is full size only while the pen is on |
+| The voice was missing without any warning | The check noticed only complete silence. Now a message appears after 10 seconds without a clear voice |
+| BareCut disappeared after quitting | It can open at login, and the first quit explains how to bring it back |
+
+## 6. What is tested
+
+Tested on one MacBook Air with an Apple chip, on macOS 26, with versions 0.6 to 0.9:
+
+- Longest recording 13 min 31 s: 0 of 24,305 pictures lost, sound and picture the same length, Mac's heat level normal
+- Full screen, Window, Area, full-screen apps
+- Round, square, side by side, switching and resizing
+- Pen, including stopping while it is on
+- System sound and lowering it during speech
+- Trim, delete, Presenter Overlay, and getting a video back after a freeze
+- `BareCut.dmg` builds for both chip types, and its signature is valid
+
+**Not tested yet:** any other Mac, Intel Macs, macOS 14 and 15, a restart with opening at login, a one-hour recording, two screens, unplugging a camera or microphone, a full disk, and lips matching the voice at the end of a long recording. The full list is in `docs/PRD.md`.
+
+**Numbers to know**
+
+- Normal size uses about 24 MB a minute, or 1.4 GB an hour.
+- BareCut uses about 82% of one processor core with the Mac's Portrait and Studio Light effects on. About 14% is our own code, and the rest is macOS working inside the app. It has not been measured with the effects off.
+
+## 7. Next steps
+
+1. **One friend tests `BareCut.dmg`.** They have to say what went wrong, because the app sends nothing. Ask for one line, a screenshot, and `~/Library/Logs/BareCut.log`.
+2. **Add a "Report a problem" button** before going from 1 friend to 10. It should prepare the log, and the person chooses whether to send it.
+3. **Build the website:** one page on Vercel with the launch film, a download button, the privacy promise and the steps for opening the app.
+4. **Join Apple's developer program** (99 USD a year) before sharing outside friends. Then sign with Developer ID and have Apple check each release, so it opens without a warning.
+5. **Share it:** LinkedIn, college groups and Mac communities first. Product Hunt and Homebrew later.
+6. **Build the Windows version** once the Mac version is stable. The design stays, and the recording part is written again.
+
+**Still open**
+
+- Should people be able to change to side by side in the middle of a recording? Today it can only be chosen before.
+- Is the name free to use? BeeCut and Basecut are similar video apps. Check trademarks and website addresses before the public launch.
+- Which licence should the code have? There is none yet. Decide before making the repository public.
+
+## 8. Working on another Mac
+
+1. Clone the repository and run `Build BareCut.command`.
+2. Allow Screen Recording, Camera and Microphone once on that Mac.
+3. Pull before you start and push when you finish, so both Macs have the same code.
+4. If you work with Claude, ask it to read `CONTEXT.md` first. `CLAUDE.md` points there.
+
+To find a problem, read `build.log` after a failed build, and `app.log` after a strange recording. Both stay on your Mac and are not uploaded.

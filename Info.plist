@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+<key>CFBundleName</key><string>BareCut</string>
+<key>CFBundleDisplayName</key><string>BareCut</string>
+<key>CFBundleIdentifier</key><string>app.barecut.mac</string>
+<key>CFBundleExecutable</key><string>BareCut</string>
+<key>CFBundlePackageType</key><string>APPL</string>
+<key>CFBundleShortVersionString</key><string>0.9</string>
+<key>CFBundleVersion</key><string>10</string>
+<key>CFBundleIconFile</key><string>AppIcon</string>
+<key>LSMinimumSystemVersion</key><string>14.0</string>
+<key>LSApplicationCategoryType</key><string>public.app-category.video</string>
+<key>NSHighResolutionCapable</key><true/>
+<key>NSPrincipalClass</key><string>NSApplication</string>
+<key>NSCameraUsageDescription</key><string>BareCut puts you in the video next to your screen. Nothing leaves your Mac.</string>
+<key>NSCameraUseContinuityCameraDeviceType</key><true/>
+<key>NSMicrophoneUsageDescription</key><string>BareCut records your voice together with your screen. Nothing leaves your Mac.</string>
+<key>NSDesktopFolderUsageDescription</key><string>BareCut saves your videos to the Desktop.</string>
+<key>NSDownloadsFolderUsageDescription</key><string>BareCut can save your videos to Downloads.</string>
+<key>NSDocumentsFolderUsageDescription</key><string>BareCut can save your videos to Documents.</string>
+</dict></plist>

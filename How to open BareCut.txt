@@ -1,0 +1,34 @@
+HOW TO OPEN BARECUT (TEST VERSION)
+
+BareCut is a test version that Apple has not checked yet. Your Mac will block it the first time. Only continue if you got this file directly from the person who made it. You need to do this once.
+
+You need macOS 14 (Sonoma) or newer.
+
+
+INSTALL
+
+1. Drag BareCut onto the Applications folder in this window.
+2. Open your Applications folder and double-click BareCut.
+3. Your Mac says it could not check the app. Click Done. Do not click Move to Trash.
+
+
+ALLOW IT ONCE
+
+4. Open System Settings, then Privacy & Security.
+5. Scroll down to Security. Next to the BareCut message, click Open Anyway. The button stays there for about an hour after step 2.
+6. Type your Mac password and confirm.
+
+
+FIRST RECORDING
+
+7. Click the red dot in the top bar, then Record.
+8. Your Mac asks for Screen Recording, Camera and Microphone. Allow them. After Screen Recording, click Reopen in BareCut's menu.
+9. Click the red dot again and press Record. Your video is saved on the Desktop.
+
+
+GOOD TO KNOW
+
+- BareCut has no account and sends nothing to the internet.
+- Pen: Control + Command + G. Switch screen and camera: Control + Command + E.
+- To remove it: quit BareCut, then drag it from Applications to the Trash.
+- A work Mac may not show Open Anyway. Then your company has blocked it, so please use your own Mac.
