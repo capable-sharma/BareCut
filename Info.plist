@@ -12,7 +12,8 @@
 <key>LSMinimumSystemVersion</key><string>14.0</string>
 <key>LSApplicationCategoryType</key><string>public.app-category.video</string>
 <key>SUEnableAutomaticChecks</key><true/>
-<key>SUAllowsAutomaticUpdates</key><false/>
+<key>SUAllowsAutomaticUpdates</key><true/>
+<key>SUAutomaticallyUpdate</key><true/>
 <key>NSHighResolutionCapable</key><true/>
 <key>NSPrincipalClass</key><string>NSApplication</string>
 <key>NSCameraUsageDescription</key><string>BareCut puts you in the video next to your screen. Nothing leaves your Mac.</string>

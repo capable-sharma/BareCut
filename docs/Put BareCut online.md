@@ -16,13 +16,13 @@ Do this on your personal Mac, with your personal GitHub account. The first time 
 3. Project Name: `barecut`. This becomes the address, if it is free.
 4. Root Directory: click Edit and choose `website`. This is important, because it keeps the app's code off the website.
 5. Framework: Other. Leave everything else as it is, and click Deploy.
-6. Open the address Vercel gives you. The page should work, and the Download page should say that the app file is not there yet.
+6. Open the address Vercel gives you. The page should work. Download does nothing yet, because the app file is not there.
 
 Choose the address now and keep it. Every copy of BareCut will look there for updates. If you want your own address, such as `barecut.app`, add it in Vercel before the next step and use that one.
 
 **3. Count visits and downloads**
 
-In Vercel, open the project, then Analytics, and click Enable. Visits to `/install` are your download count, because that page starts the download. The free plan shows about the last month, so write the number down once a month.
+In Vercel, open the project, then Analytics, and click Enable. Visits to `/downloaded` are your download count. It is an empty page that loads in the background when somebody clicks Download. The free plan shows about the last month, so write the number down once a month.
 
 **4. Make the app files**
 
@@ -51,11 +51,11 @@ People who already copied the public code still have it.
 
 1. Change the app, then test it with `Build BareCut.command`.
 2. In `Info.plist`, raise both numbers. For example 0.9.2 to 0.9.3, and 12 to 13.
-3. Write what changed in `What is new.txt`. People see these lines in the update window.
+3. Write what changed in `What is new.txt`. People see these lines if they check for updates themselves.
 4. Double-click `Make website files.command`.
 5. In GitHub Desktop: Pull, Commit, Push.
 
-The website updates by itself. People with BareCut are asked within about a day.
+The website updates by itself. BareCut puts the new version in by itself within about a day.
 
 ## If something goes wrong
 

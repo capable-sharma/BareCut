@@ -1,6 +1,6 @@
-/* BareCut's website. Colours come from the launch film: a green desktop, the red record dot, and one yellow. */
+/* BareCut's website. Same colours as the launch film: lilac, yellow and pink, black words, and the red record dot. */
 @font-face{font-family:Archivo;src:url(fonts/archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
-:root{color-scheme:light;--desk:#0e5a4a;--red:#ff3b30;--sun:#f0b43c;--ink:#000;--soft:#4d5956;--line:#d3dbd9;--wide:1240px;--gap:clamp(20px,4vw,48px)}
+:root{color-scheme:light;--lilac:#c9d1ff;--deep:#8f9ae0;--sun:#ffd84d;--pink:#ffc7d6;--red:#ff3b30;--ink:#0c0c14;--soft:#50515f;--line:#d9dae4;--wide:1240px;--gap:clamp(20px,4vw,48px)}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
 body{margin:0;background:#fff;color:var(--ink);font:17px/1.55 Archivo,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
@@ -15,7 +15,7 @@ button{font:inherit;color:inherit}
 video,img{display:block;max-width:100%}
 .get{display:inline-flex;align-items:center;gap:14px;background:var(--red);color:#fff;text-decoration:none;font-weight:700;font-size:21px;line-height:1.2;padding:18px 26px;border-radius:12px}
 .get::before{content:"";width:15px;height:15px;border-radius:50%;background:#fff}
-.get:hover{background:#e62f25}
+.get:hover{background:#0c0c14}
 .mark{display:inline-flex;align-items:center;gap:11px;font-size:22px;font-weight:760;font-stretch:108%;letter-spacing:-.02em;text-decoration:none}
 .mark svg{width:30px;height:30px;flex:none}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}

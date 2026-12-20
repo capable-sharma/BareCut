@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>BareCut: just press record</title>
-<meta name="claude:search" content="Landing page for BareCut, a small free screen and camera recorder for Mac, similar to Loom but local. The first screen is a working demo: press stop, pause, draw with a neon pen, switch screen and camera, or drag the camera. Below are short how-to clips, the launch film, questions and a download button. Flat green, yellow and red.">
+<meta name="claude:search" content="Landing page for BareCut, a small free screen and camera recorder for Mac, similar to Loom but local. The first screen is a working demo: open the menu from the red dot, choose a layout, record, pause, draw with a neon pen, switch, or drag the camera. Below are short how-to clips, the launch film, three moving pictures (one with sound), questions and a download button. Flat lilac, yellow and pink.">
 <meta name="description" content="A small, free screen and camera recorder for Mac. Press record, talk, stop. The video is on your Desktop. No account, no cloud, no time limit.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
@@ -13,7 +13,7 @@
 <body>
 
 <style>
-.top{background:var(--desk);color:#fff}
+.top{background:var(--lilac)}
 .bar{display:flex;align-items:center;gap:clamp(16px,3vw,36px);padding-block:22px}
 .bar .mark{margin-right:auto}
 .bar a:not(.mark){font-weight:600;text-decoration:none;padding-block:10px}
@@ -21,7 +21,7 @@
 .say{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px var(--gap);align-items:end;padding-block:clamp(28px,5vw,64px) clamp(28px,4vw,52px)}
 h1{font-size:clamp(52px,9.4vw,132px);line-height:.92}
 .say p{font-size:clamp(18px,1.7vw,21px);line-height:1.45;margin-bottom:22px}
-.say small{display:block;margin-top:12px;font-size:15px;color:#cfe3dd}
+.say small{display:block;margin-top:12px;font-size:15px}
 @media(max-width:820px){.say{grid-template-columns:minmax(0,1fr)}.bar .far{display:none}}
 </style>
 <header class="top">
@@ -30,29 +30,26 @@ h1{font-size:clamp(52px,9.4vw,132px);line-height:.92}
    <a class="mark" href="#top" id="top"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="#000" stroke="#fff" stroke-width="3"/><circle cx="16" cy="16" r="7.500" fill="#ff3b30"/></svg>BareCut</a>
    <a class="far" href="#how">How to use it</a>
    <a class="far" href="#questions">Questions</a>
-   <a href="install.html">Download</a>
+   <a href="download/BareCut.dmg" download data-get>Download</a>
   </nav>
   <div class="say">
    <h1>Just press record.</h1>
    <div>
-    <p>BareCut records your Mac’s screen, your camera, or both. When you stop, the video is on your Desktop.</p>
-    <a class="get" href="install.html">Download for Mac</a>
-    <small>Free test version<span data-version></span>, for macOS 14 or newer</small>
+    <p>Your screen, your camera, or both. Stop, and the video is on your Desktop.</p>
+    <a class="get" href="download/BareCut.dmg" download data-get>Download for Mac</a>
+    <small>Free, for macOS 14 or newer. <a href="install.html">How to install it</a></small>
    </div>
   </div>
  </div>
 
 <style>
-.try{background:linear-gradient(var(--desk) 62%,#fff 62%)}
-.mac{position:relative;aspect-ratio:1440/776;background:#000;border-radius:clamp(10px,1.4vw,18px);overflow:hidden;container-type:inline-size;box-shadow:0 0 0 clamp(5px,.8vw,10px) #000;user-select:none;-webkit-user-select:none}
+.try{background:linear-gradient(var(--lilac) 62%,#fff 62%)}
+.mac{position:relative;aspect-ratio:1440/776;background:var(--deep);border-radius:clamp(10px,1.4vw,18px);overflow:hidden;container-type:inline-size;box-shadow:0 0 0 clamp(5px,.8vw,10px) #000;user-select:none;-webkit-user-select:none}
 .mac video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
-.mac .pic{position:absolute;overflow:hidden;transition:left .45s cubic-bezier(.3,.9,.3,1),top .45s cubic-bezier(.3,.9,.3,1),width .45s cubic-bezier(.3,.9,.3,1),height .45s cubic-bezier(.3,.9,.3,1),border-radius .45s}
-.mac .big{left:0;top:0;width:100%;height:100%;border-radius:0;z-index:1}
+.mac .pic{position:absolute;overflow:hidden;z-index:1;transition:left .5s cubic-bezier(.3,.9,.3,1),top .5s cubic-bezier(.3,.9,.3,1),width .5s cubic-bezier(.3,.9,.3,1),height .5s cubic-bezier(.3,.9,.3,1),border-radius .5s,opacity .3s}
 .mac .small{z-index:2;cursor:grab;touch-action:none;box-shadow:0 0 0 .35cqw #fff,0 1.2cqw 3cqw rgba(0,0,0,.35)}
 .mac .small.held{cursor:grabbing;transition:none}
-#cam.small{width:14cqw;height:14cqw;border-radius:50%}
 #cam video{object-position:50% 40%}
-#scr.small{width:27cqw;height:14.550cqw;border-radius:1cqw}
 #ink{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none}
 .pen #ink{pointer-events:auto;cursor:crosshair;touch-action:none}
 .strip{position:absolute;right:1.6cqw;top:6cqw;z-index:4;display:grid;gap:8px;justify-items:center;background:#1e2022;color:#fff;border-radius:34px;padding:14px 10px 10px;transition:opacity .2s}
@@ -70,23 +67,44 @@ h1{font-size:clamp(52px,9.4vw,132px);line-height:.92}
 .strip span{position:absolute;right:58px;top:50%;translate:0 -50%;background:#000;color:#fff;font-size:15px;font-weight:600;line-height:1.2;padding:9px 13px;border-radius:8px;white-space:nowrap;opacity:0;pointer-events:none}
 .strip button:hover span,.strip button:focus-visible span{opacity:1}
 .saved{position:absolute;right:1.600cqw;bottom:2cqw;width:21cqw;z-index:5;background:#fff;color:#000;border-radius:1cqw;padding:.5cqw;font-size:max(12px,1.25cqw);font-weight:650;line-height:1.3;visibility:hidden;translate:120% 0;transition:translate .4s cubic-bezier(.2,1.2,.4,1),visibility 0s .4s;text-align:center}
+.done #cam.small{opacity:0!important}
 .saved img{width:100%;border-radius:.7cqw;margin-bottom:.5cqw}
 .done .saved{visibility:visible;translate:0 0;transition:translate .4s cubic-bezier(.2,1.2,.4,1)}
 .done .strip button:not(#stop){opacity:.3;pointer-events:none}
+.dot{position:absolute;left:74.2%;top:1.74%;translate:-50% -50%;z-index:6;width:44px;height:44px;padding:0;border:0;background:none;cursor:pointer;display:grid;place-items:center}
+.dot::before{content:"";width:max(11px,1.25cqw);height:max(11px,1.25cqw);border-radius:50%;background:var(--red);border:max(2px,.16cqw) solid #fff}
+.dot::after{content:"";position:absolute;width:max(11px,1.25cqw);height:max(11px,1.25cqw);border-radius:50%;box-shadow:0 0 0 2px var(--red);animation:ring 2.2s ease-out infinite}
+.dot[aria-expanded=true]::after,.used .dot::after{display:none}
+@keyframes ring{60%,100%{transform:scale(2.600);opacity:0}}
+.menu{position:absolute;z-index:8;right:calc(25.8% - 40px);top:calc(3.8% + 6px);width:min(344px,100%);background:#1e2022;color:#fff;border-radius:16px;padding:14px 12px 12px;box-shadow:0 24px 60px rgba(12,12,20,.45);font-size:14px;line-height:1.3;transform-origin:calc(100% - 40px) 0;transition:transform .22s cubic-bezier(.2,1.2,.4,1),opacity .15s,visibility 0s .2s;transform:scale(.7);opacity:0;visibility:hidden}
+.menu.open{transform:none;opacity:1;visibility:visible;transition:transform .22s cubic-bezier(.2,1.2,.4,1),opacity .12s}
+.menu fieldset{border:0;margin:0 0 10px;padding:0;display:grid;grid-template-columns:repeat(6,1fr);gap:5px}
+.menu legend{padding:0 2px 6px;font-size:13px;color:#b9c0c2}
+.menu fieldset button{grid-column:span 2;border:0;background:none;border-radius:9px;padding:9px 0 8px;display:grid;justify-items:center;gap:5px;cursor:pointer;font-size:13px;white-space:nowrap}
+.menu fieldset button:nth-of-type(n+4){grid-column:span 3}
+.menu fieldset button:hover{background:#33393c}
+.menu fieldset [aria-pressed=true]{background:#4a5256}
+.menu svg{width:40px;height:28px;fill:none;stroke:#fff;stroke-width:2}
+.menu p{display:flex;justify-content:space-between;padding:6px}
+.menu p span{color:#c5cbcd}
+.menu .rec{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin-top:8px;border:0;background:var(--red);border-radius:10px;height:46px;font-size:16px;font-weight:700;cursor:pointer}
+.menu .rec::before{content:"";width:13px;height:13px;border-radius:50%;background:#fff}
 .hint{padding-block:26px 0;font-size:17px;color:var(--soft);max-width:68ch}
 .hint b{color:#000}
 @media(max-width:820px){
- .try{background:linear-gradient(var(--desk) 45%,#fff 45%)}
+ .try{background:linear-gradient(var(--lilac) 45%,#fff 45%)}
+ .menu{right:0;left:0;margin:auto}
  .demo .strip{position:static;display:flex;justify-content:center;align-items:center;gap:10px;margin-top:18px;border-radius:38px;padding:10px 14px}
  .strip span{display:none}
 }
 </style>
  <div class="try"><div class="in">
-  <div class="demo" id="demo">
+  <div class="demo" id="demo" style="position:relative">
    <div class="mac" id="mac">
     <div class="pic big" id="scr"><video src="video/screen.mp4" poster="video/screen.jpg" muted loop playsinline preload="auto"></video></div>
     <div class="pic small" id="cam"><video src="video/camera.mp4" poster="video/camera.jpg" muted loop playsinline preload="auto"></video></div>
     <canvas id="ink" aria-hidden="true"></canvas>
+    <button class="dot" id="dot" aria-label="Open the BareCut menu" aria-expanded="false" aria-controls="menu"></button>
     <div class="saved"><img src="video/thumb.jpg" alt="">On your Desktop</div>
     <div class="strip" id="strip" role="group" aria-label="Recording controls, demo">
      <output id="clock">0:00</output>
@@ -96,8 +114,14 @@ h1{font-size:clamp(52px,9.4vw,132px);line-height:.92}
      <button id="switch" aria-label="Switch screen and camera"><svg viewBox="0 0 24 22" aria-hidden="true"><path d="M9 15H3.500A1.500 1.500 0 0 1 2 13.500v-9A1.500 1.500 0 0 1 3.500 3h12A1.500 1.500 0 0 1 17 4.500V8M6 10l5-4M11 9V6H8"/><rect x="12" y="11" width="10" height="8" rx="1.500" fill="#fff"/></svg><span>Switch</span></button>
     </div>
    </div>
+   <div class="menu" id="menu" role="group" aria-label="BareCut menu, demo">
+    <fieldset><legend>Record</legend><button data-what="full" aria-pressed="true"><svg viewBox="0 0 40 28" aria-hidden="true"><rect x="2" y="3" width="36" height="22" rx="3" /></svg>Full screen</button><button data-what="window" aria-pressed="false"><svg viewBox="0 0 40 28" aria-hidden="true"><rect x="2" y="3" width="36" height="22" rx="3" /><path d="M2 10h36"/></svg>Window</button><button data-what="area" aria-pressed="false"><svg viewBox="0 0 40 28" aria-hidden="true"><rect x="2" y="3" width="36" height="22" rx="3" stroke-dasharray="4 3"/></svg>Area</button></fieldset>
+    <fieldset><legend>Layout</legend><button data-look="round" aria-pressed="true"><svg viewBox="0 0 40 28" aria-hidden="true"><rect x="2" y="3" width="36" height="22" rx="3" fill="#6d7678"/><circle cx="31" cy="19" r="4.500" fill="#ff3b30" stroke="none"/></svg>Round</button><button data-look="square" aria-pressed="false"><svg viewBox="0 0 40 28" aria-hidden="true"><rect x="2" y="3" width="36" height="22" rx="3" fill="#6d7678"/><path d="M24 14h12v8H24z" fill="#ff3b30" stroke="none"/></svg>Square</button><button data-look="side" aria-pressed="false"><svg viewBox="0 0 40 28" aria-hidden="true"><rect x="2" y="3" width="36" height="22" rx="3" fill="#6d7678"/><path d="M26 4h11v20H26z" fill="#ff3b30" stroke="none"/></svg>Side by side</button><button data-look="screen" aria-pressed="false"><svg viewBox="0 0 40 28" aria-hidden="true"><rect x="2" y="3" width="36" height="22" rx="3" fill="#6d7678"/></svg>Screen only</button><button data-look="camera" aria-pressed="false"><svg viewBox="0 0 40 28" aria-hidden="true"><rect x="2" y="3" width="36" height="22" rx="3" fill="#ff5a4d"/></svg>Camera only</button></fieldset>
+    <p>Microphone <span>MacBook Air</span></p><p>System sound <span>On</span></p><p>Save to <span>Desktop</span></p>
+    <button class="rec" id="rec">Record</button>
+   </div>
   </div>
-  <p class="hint"><b>This one works.</b> Take the pen and draw on the chart, switch the pictures, or drag the camera somewhere else. It is only a demo: nothing is recorded, and your own camera stays off.</p>
+  <p class="hint"><b>Go on, try it.</b> Click the red dot in the top bar, draw with the pen, drag the camera. Nothing is recorded here.</p>
  </div></div>
 </header>
 
@@ -108,43 +132,60 @@ h1{font-size:clamp(52px,9.4vw,132px);line-height:.92}
 .lesson{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,9fr);gap:var(--gap);align-items:start}
 .steps{list-style:none;margin:0;padding:0;border-top:2px solid #000}
 .steps li{border-bottom:1px solid var(--line);position:relative}
-.steps button{display:block;width:100%;text-align:left;background:none;border:0;padding:15px 0;cursor:pointer;font-size:19px;font-weight:650;line-height:1.25;color:var(--soft)}
-.steps button:hover,.steps [aria-current] {color:#000}
-.steps p{display:none;padding:0 12px 20px 0;color:var(--soft)}
-.steps [aria-current]+p{display:block}
-.steps i{position:absolute;left:0;bottom:-1px;height:4px;width:0;background:var(--red)}
-.show{position:sticky;top:24px}
-.show video{width:100%;aspect-ratio:1440/776;border-radius:12px;background:var(--desk);box-shadow:0 0 0 1px var(--line)}
-.show button{margin-top:14px;background:none;border:0;padding:10px 0;font-size:16px;font-weight:600;text-decoration:underline;text-underline-offset:4px;cursor:pointer;min-height:44px}
-@media(max-width:820px){.lesson{grid-template-columns:minmax(0,1fr)}.show{order:-1;position:static}}
+.steps button{display:block;transition:color .3s;width:100%;text-align:left;background:none;border:0;padding:15px 0;cursor:pointer;font-size:19px;font-weight:650;line-height:1.25;color:var(--soft)}
+.steps button:hover,.steps [aria-current]{color:#000}
+.steps div{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .4s cubic-bezier(.3,.8,.3,1),opacity .3s}
+.steps p{overflow:hidden;color:var(--soft);padding-right:12px}
+.steps p::after{content:"";display:block;height:20px}
+.steps [aria-current]+div{grid-template-rows:1fr;opacity:1}
+.show{position:sticky;top:24px;aspect-ratio:1440/776;border-radius:14px;overflow:hidden;background:var(--lilac);box-shadow:0 0 0 1px var(--line)}
+.show video{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .45s}
+.show .on{opacity:1}
+.show button{position:absolute;left:14px;bottom:14px;z-index:2;width:48px;height:48px;border-radius:50%;border:0;background:#0c0c14;color:#fff;display:grid;place-items:center;cursor:pointer}
+.show button:hover{background:#3a3b4a}
+.show svg{width:20px;height:20px;fill:currentColor}
+.show button[aria-label=Play] .two,.show button[aria-label=Pause] .one{display:none}
+@media(max-width:820px){.lesson{grid-template-columns:minmax(0,1fr)}.show{order:-1;position:relative;top:0}}
 </style>
 <section class="how" id="how"><div class="in">
  <h2>How to use it</h2>
  <div class="lesson">
   <ol class="steps" id="steps">
-   <li><button data-clip="start">Click the red dot, then Record</button><p>Choose the full screen, one window or an area, and how you want to appear. Press the square when you are done.</p><i></i></li>
-   <li><button data-clip="layouts">Choose how you appear</button><p>In a circle, in a square, beside your screen, camera only, or not at all.</p><i></i></li>
-   <li><button data-clip="switch">Fill the video with your face</button><p>Press Control, Command and E while you record. The video changes, and your own screen stays as it was.</p><i></i></li>
-   <li><button data-clip="pen">Draw on anything</button><p>Press Control, Command and G. The lines glow, then fade by themselves.</p><i></i></li>
-   <li><button data-clip="screens">Two screens? Point at one</button><p>The screen under your pointer stays bright. That is the one BareCut records.</p><i></i></li>
-   <li><button data-clip="send">Trim it, then drop it in</button><p>The finished video waits in the corner. Open it to cut the ends, or drag it straight into a chat or an email.</p><i></i></li>
+   <li><button data-clip="start">Click the red dot, then Record</button><div><p>Choose what to record. Press the square to stop.</p></div></li>
+   <li><button data-clip="layouts">Choose how you appear</button><div><p>In a circle, in a square, beside your screen, or not at all.</p></div></li>
+   <li><button data-clip="switch">Fill the video with your face</button><div><p>Press Control, Command and E while you record.</p></div></li>
+   <li><button data-clip="pen">Draw on anything</button><div><p>Press Control, Command and G. The lines fade by themselves.</p></div></li>
+   <li><button data-clip="screens">Two screens? Point at one</button><div><p>The bright one is the one BareCut records.</p></div></li>
+   <li><button data-clip="send">Trim it, then drop it in</button><div><p>Drag the finished video straight into a chat or an email.</p></div></li>
   </ol>
   <div class="show">
-   <video id="clip" src="video/start.mp4" poster="video/start.jpg" muted playsinline preload="metadata" aria-label="Silent clip of the step you chose"></video>
-   <button id="hold">Pause</button>
+   <video class="on" src="video/start.mp4" poster="video/start.jpg" muted playsinline preload="metadata" aria-label="Silent clip of the step you chose"></video>
+   <video muted playsinline preload="none" aria-hidden="true"></video>
+   <button id="hold" aria-label="Pause"><svg class="two" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 2h4v16H4zM12 2h4v16h-4z"/></svg><svg class="one" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 2l13 8-13 8z"/></svg></button>
   </div>
  </div>
 </div></section>
 
 <style>
-.no{background:var(--sun);padding-block:clamp(56px,8vw,104px)}
-.no dl{margin:0}
-.no div div{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:8px var(--gap);align-items:baseline;border-top:2px solid #000;padding-block:clamp(18px,2.400vw,30px)}
-.no dt{font-size:clamp(40px,7.600vw,104px);font-weight:760;font-stretch:112%;letter-spacing:-.035em;line-height:.95}
-.no dd{margin:0;font-size:18px;max-width:44ch}
-@media(max-width:820px){.no div div{grid-template-columns:minmax(0,1fr)}}
+.no{background:var(--sun);padding-block:clamp(56px,7vw,96px)}
+.no .in{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap)}
+.no .pict{height:210px;display:flex;align-items:end}
+.no h2{font-size:clamp(34px,3.500vw,50px);margin-top:26px}
+.paper{position:relative;width:min(250px,100%);background:#fff;border-radius:12px;padding:18px;display:grid;gap:10px;font-size:14px;font-weight:600;rotate:-3deg}
+.paper i{height:34px;border-radius:7px;border:2px solid #c9cad6}
+.paper b{background:#c9cad6;border-radius:7px;padding:8px;text-align:center}
+.paper svg{position:absolute;inset:-6%;width:112%;height:112%;overflow:visible;fill:none;stroke-linecap:round}
+.mp4{width:min(250px,100%);text-align:center;font-size:15px;font-weight:650}
+.mp4 img{border-radius:12px;border:6px solid #fff;margin-bottom:10px;width:100%}
+.runs{font-size:clamp(52px,7vw,98px);line-height:1;font-weight:760;font-stretch:88%;letter-spacing:-.04em;font-variant-numeric:tabular-nums;display:flex;align-items:center;gap:.16em}
+.runs::before{content:"";width:.34em;height:.34em;border-radius:50%;background:var(--red);animation:blink 1s steps(1) infinite}
+@media(max-width:820px){.no .in{grid-template-columns:minmax(0,1fr);gap:44px}.no .pict{height:auto}.no h2{font-size:46px;margin-top:20px}}
 </style>
-<section class="no"><div class="in"><dl><div><dt>No account.</dt><dd>Download it and record. There is nothing to sign up for.</dd></div><div><dt>No cloud.</dt><dd>Your videos are normal MP4 files on your own Mac. BareCut goes online only to look for a new version of itself.</dd></div><div><dt>No time limit.</dt><dd>Record until your disk is full. An hour takes about 1.4 GB.</dd></div></dl></div></section>
+<section class="no"><div class="in">
+ <div><div class="pict" aria-hidden="true"><div class="paper">Email<i></i>Password<i></i><b>Sign up</b><svg viewBox="0 0 250 220" preserveAspectRatio="none"><g id="cross"><path d="M18 30C80 70 170 150 236 196M232 24C170 74 80 150 14 200" stroke="#ff1493" stroke-width="15"/><path d="M18 30C80 70 170 150 236 196M232 24C170 74 80 150 14 200" stroke="#ffe9f5" stroke-width="4"/></g></svg></div></div><h2>No account.</h2></div>
+ <div><div class="pict" aria-hidden="true"><div class="mp4"><img src="video/thumb.jpg" alt="">On your Desktop</div></div><h2>No cloud.</h2></div>
+ <div><div class="pict" aria-hidden="true"><div class="runs" id="runs">3:07:42</div></div><h2>No time limit.</h2></div>
+</div></section>
 
 <style>
 .film{background:#000;color:#fff;padding-block:clamp(64px,9vw,120px)}
@@ -158,70 +199,75 @@ h1{font-size:clamp(52px,9.4vw,132px);line-height:.92}
 </style>
 <section class="film"><div class="in">
  <h2>Why BareCut exists</h2>
- <div class="play" id="film"><video src="video/film.mp4" poster="video/film.jpg" preload="none" playsinline></video><button><b>Watch the film, 1 min 7 s</b></button></div>
+ <div class="play" id="film"><video src="video/film.mp4" poster="video/film.jpg" preload="none" playsinline></video><button><b>Watch the film, 1 min 10 s</b></button></div>
 </div></section>
 
 <style>
-.small-things{padding-block:clamp(72px,10vw,128px)}
-.small-things ul{list-style:none;margin:clamp(28px,4vw,48px) 0 0;padding:0;columns:2;column-gap:var(--gap)}
-.small-things li{break-inside:avoid;border-top:1px solid var(--line);padding:18px 0 22px;font-size:19px;line-height:1.4}
-.small-things b{font-weight:700}
-@media(max-width:820px){.small-things ul{columns:1}}
+.way h2{padding-block:clamp(64px,9vw,120px) clamp(28px,4vw,48px)}
+.way h3{margin:0;font-size:clamp(28px,3.300vw,46px);font-weight:760;font-stretch:112%;letter-spacing:-.03em;line-height:1.02;text-wrap:balance}
+.talk{background:var(--pink)}
+.talk .in{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,9fr);gap:var(--gap);align-items:center;padding-block:clamp(40px,5vw,72px)}
+.talk video,.half video{width:100%;aspect-ratio:1440/776}
+.hear{margin-top:26px;display:inline-flex;align-items:center;gap:12px;border:0;border-radius:12px;background:#0c0c14;color:#fff;font-weight:700;font-size:18px;padding:14px 20px;cursor:pointer}
+.hear:hover{background:#3a3b4a}
+.hear svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.200;stroke-linecap:round;stroke-linejoin:round}
+.hear[aria-pressed=true]{background:var(--red)}
+.half{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.half>div{padding:clamp(36px,4.500vw,64px) var(--gap) clamp(40px,5vw,72px);display:grid;gap:30px;align-content:space-between}
+.half .a{background:var(--sun)}.half .b{background:var(--lilac)}
+.half .a video{border-radius:12px}
+@media(max-width:820px){.talk .in,.half{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section class="small-things"><div class="in">
- <h2>It stays out of your way</h2>
- <ul>
-  <li><b>You always know it is on.</b> A red dot blinks and a clock runs, on your screen only.</li>
-  <li><b>Its buttons never show in the video.</b> Only you and your screen do.</li>
-  <li><b>The app you record keeps working.</b> Click, type and drag as usual.</li>
-  <li><b>The camera moves aside</b> when your pointer comes close.</li>
-  <li><b>Your Mac’s sound goes in too,</b> and gets quieter while you talk.</li>
-  <li><b>It says so when it can hardly hear you,</b> so you do not find out at the end.</li>
- </ul>
-</div></section>
+<section class="way">
+ <div class="in"><h2>It stays out of your way</h2></div>
+ <div class="talk"><div class="in">
+  <div><h3>You talk. The music gets quiet.</h3><button class="hear" id="hear" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4zM17 9c1.500 1.800 1.500 4.200 0 6M20 6c3 3.600 3 8.400 0 12"/></svg><span>Hear it</span></button></div>
+  <video id="duck" src="video/sound.mp4" poster="video/sound.jpg" data-loop muted loop playsinline preload="metadata" aria-label="A video plays loudly. When a person talks, its sound drops. When they stop, it comes back."></video>
+ </div></div>
+ <div class="half">
+  <div class="a"><h3>The camera moves aside.</h3><video src="video/aside.mp4" poster="video/aside.jpg" data-loop muted loop playsinline preload="none" aria-label="The pointer comes near the round camera, and the camera moves to the other corner"></video></div>
+  <div class="b"><h3>Its buttons never show in your video.</h3><video src="video/hidden.mp4" poster="video/hidden.jpg" data-loop muted loop playsinline preload="none" aria-label="On your screen the buttons show. In the video they do not."></video></div>
+ </div>
+</section>
 
 <style>
-.ask{padding-bottom:clamp(72px,10vw,136px)}
+.ask{padding-block:clamp(72px,10vw,136px)}
 .ask .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,9fr);gap:var(--gap)}
 .ask details{border-top:1px solid var(--line)}
 .ask details:first-child{border-top:2px solid #000}
 .ask details:last-child{border-bottom:1px solid var(--line)}
 .ask summary{cursor:pointer;list-style:none;font-size:20px;font-weight:650;line-height:1.3;padding:19px 44px 19px 0;position:relative}
 .ask summary::-webkit-details-marker{display:none}
-.ask summary::after{content:"";position:absolute;right:6px;top:25px;width:11px;height:11px;border:solid #000;border-width:0 2.500px 2.500px 0;rotate:45deg}
-.ask [open] summary::after{rotate:225deg;top:31px}
+.ask summary::after{content:"";position:absolute;right:6px;top:25px;width:11px;height:11px;border:solid;border-width:0 2.500px 2.500px 0;transform:rotate(45deg);transition:transform .35s cubic-bezier(.3,.8,.3,1)}
+.ask .open summary::after{transform:translateY(5px) rotate(225deg)}
+.ask details>div{overflow:hidden}
 .ask details p{max-width:64ch;padding-bottom:24px;color:var(--soft)}
 @media(max-width:820px){.ask .in{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="ask" id="questions"><div class="in">
  <h2>Questions</h2>
  <div>
-  <details open><summary>Why does my Mac warn me the first time?</summary><p>BareCut is new, and Apple has not checked it yet, so your Mac blocks it at first. You allow it once in System Settings. The page after the download shows each step. A work Mac may not let you do this.</p></details>
-  <details><summary>Does anything leave my Mac?</summary><p>Not your videos, your voice or your camera. Once a day, BareCut asks this website if there is a newer version. That is the only time it goes online.</p></details>
-  <details><summary>How do I get new versions?</summary><p>BareCut tells you when one is ready and shows what changed. You choose when to install it. It never does this during a recording.</p></details>
-  <details><summary>Is it free?</summary><p>Yes. There is nothing to pay and nothing to sign up for.</p></details>
-  <details><summary>Which Macs does it run on?</summary><p>It is made for macOS 14 (Sonoma) or newer, on Apple and Intel chips. It is still a test version, so please try a short recording before an important one.</p></details>
-  <details><summary>Is there a Windows version?</summary><p>Not yet. The Mac version comes first.</p></details>
-  <details><summary>How do I remove it?</summary><p>Quit BareCut and drag it from Applications to the Trash. Your videos stay where they are.</p></details>
+  <details><summary>Does anything leave my Mac?</summary><div><p>No. Your videos, your voice and your camera stay on your Mac.</p></div></details>
+  <details><summary>How do I get new versions?</summary><div><p>You do nothing. BareCut updates itself while you are not using it, and never during a recording.</p></div></details>
+  <details id="not-opened"><summary>My Mac did not open it. What now?</summary><div><p>BareCut is new, and Apple has not checked it yet, so your Mac may ask you to confirm the first time. Open System Settings, then Privacy &amp; Security, scroll down and click Open Anyway. You do this once. A work Mac may not allow it.</p></div></details>
+  <details><summary>Which Macs does it run on?</summary><div><p>macOS 14 (Sonoma) or newer, on Apple and Intel chips.</p></div></details>
+  <details><summary>Is there a Windows version?</summary><div><p>Not yet. The Mac comes first.</p></div></details>
+  <details><summary>How do I remove it?</summary><div><p>Quit BareCut and drag it from Applications to the Trash. Your videos stay.</p></div></details>
  </div>
 </div></section>
 </main>
 
 <style>
-footer{background:var(--red);color:#fff}
-.last{display:flex;flex-wrap:wrap;gap:28px var(--gap);align-items:center;justify-content:space-between;padding-block:clamp(52px,8vw,104px)}
-.last p{font-size:clamp(38px,6.600vw,88px);font-weight:760;font-stretch:112%;letter-spacing:-.035em;line-height:.95}
-.last .get{background:#000}
-.last .get::before{background:var(--red)}
-.last .get:hover{background:#222}
-.end{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:center;background:#000;font-size:15px}
-.end .in{width:100%;display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;padding-block:24px}
+footer{background:var(--lilac)}
+.last{display:grid;justify-items:start;gap:clamp(28px,4vw,48px);padding-block:clamp(64px,9vw,128px)}
+.last p{font-size:clamp(40px,8.400vw,118px);font-weight:760;font-stretch:112%;letter-spacing:-.035em;line-height:.94}
+.end{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:center;padding-block:22px 30px;font-size:16px}
 .end .mark{margin-right:auto}
 .end a:not(.mark){padding-block:8px}
 </style>
 <footer>
- <div class="in last"><p>Your next video<br>is one click away.</p><a class="get" href="install.html">Download for Mac</a></div>
- <div class="end"><div class="in"><a class="mark" href="#top"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="#000" stroke="#fff" stroke-width="3"/><circle cx="16" cy="16" r="7.500" fill="#ff3b30"/></svg>BareCut</a><a href="install.html">How to install it</a><span>This site counts page visits, without cookies.</span></div></div>
+ <div class="in last"><p>One click,<br>and you are on.</p><a class="get" href="download/BareCut.dmg" download data-get>Download for Mac</a></div>
+ <div class="in end"><a class="mark" href="#top"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="#000" stroke="#fff" stroke-width="3"/><circle cx="16" cy="16" r="7.500" fill="#ff3b30"/></svg>BareCut</a><a href="install.html">How to install it</a><span>Created by capable_sharma</span></div>
 </footer>
 
 <script src="page.js"></script>

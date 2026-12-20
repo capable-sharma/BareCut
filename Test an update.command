@@ -46,14 +46,15 @@ SERVER=$!
 sleep 1
 curl -fsS -m 10 -o /dev/null "$HOST/updates/appcast.xml" 2>> "$LOG" || stop "FAILED. Tell Claude: test website did not start."
 install_app "$OLD"
+defaults delete app.barecut.mac SULastCheckTime 2>/dev/null
+defaults write app.barecut.mac startQuietly -bool true
 open "$PLACE"; sleep 2; copy_log
 
 say ""
-say "READY. The old copy is open. Now do this:"
-say "  1. A window about a new version may open by itself. If it does not, click the red dot in the top bar, then More, then Check for updates."
-say "  2. Click Install Update, and then Install and Relaunch if it asks."
-say "  3. BareCut closes and opens again by itself. Make one short recording."
-say "Keep this window open until it says UPDATE WORKED."
+say "READY. The old copy is open in the top bar. Now take your hands off the mouse and keyboard for about two minutes."
+say "BareCut should download the new version, close, and come back by itself. Nothing asks you anything."
+say "Keep this window open until it says UPDATE WORKED. Then make one short recording."
+say "(If nothing happens after three minutes: click the red dot, then More, then Check for updates.)"
 for _ in $(seq 1 450); do
   if [ "$(build_number "$PLACE/Contents/Info.plist")" = "$B" ]; then
     sleep 4

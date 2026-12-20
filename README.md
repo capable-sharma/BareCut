@@ -52,4 +52,4 @@ To see an update happen without any website, double-click **Test an update.comma
 
 ## Privacy
 
-BareCut never sends your videos, voice, camera or any usage data anywhere. Once a day it asks its own website if there is a newer version. It keeps a small log on your own Mac, in `~/Library/Logs/BareCut.log`. The log has times, errors, device names, video names and the names of apps picked in Window mode. It never has video, sound or typed text.
+BareCut sends nothing to the internet. It only downloads new versions of itself. It keeps a small log on your own Mac, in `~/Library/Logs/BareCut.log`. The log has times, errors, device names, video names and the names of apps picked in Window mode. It never has video, sound or typed text.

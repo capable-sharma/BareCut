@@ -28,8 +28,8 @@ FIRST RECORDING
 
 GOOD TO KNOW
 
-- BareCut has no account. Your videos, voice and camera never leave your Mac. It goes online only to look for a new version of itself.
-- When a new version is ready, BareCut tells you and asks before installing it.
+- BareCut has no account and sends nothing to the internet.
+- It updates itself while you are not using it.
 - About once a month your Mac may say that BareCut wants to "bypass the system private window picker". This is normal for screen recorders. Click Allow, and the recording starts.
 - With two screens, move the pointer to the one you want and click Record this screen.
 - Pen: Control + Command + G. Switch screen and camera: Control + Command + E.

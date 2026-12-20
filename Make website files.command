@@ -63,5 +63,5 @@ cp "$WORK/BareCut.dmg" website/download/BareCut.dmg && cp "$WORK/$ZIP" "website/
 make_feed website/updates "$SITE" "$ZIP" "$V" "$B" "$SIGNATURE"
 echo "{\"version\": \"$V\", \"bytes\": $(stat -f%z website/download/BareCut.dmg)}" > website/download/version.json
 say "DONE. BareCut $V is in the website folder."
-say "Now push to GitHub. The website updates by itself, and people with BareCut get the new version within a day."
+say "Now push to GitHub. The website updates by itself, and BareCut puts the new version in by itself, within about a day."
 exit 0

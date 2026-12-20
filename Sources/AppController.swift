@@ -121,6 +121,8 @@ final class AppController: NSObject, NSApplicationDelegate {
         // Give the top bar a moment to place the icon before opening the menu under it.
         // When the Mac opens BareCut by itself, only the icon appears. No menu and no camera.
         if AtLogin.openedByMac { Log.write("opened by the Mac at login"); return }
+        // The same after an update that went in by itself.
+        if Settings.startQuietly { Settings.startQuietly = false; Log.write("opened after an update, now version \(Updates.version)"); return }
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.4) { [weak self] in
             self?.askAboutLogin()
             self?.openMenu()
@@ -182,6 +184,13 @@ final class AppController: NSObject, NSApplicationDelegate {
     @objc private func appChanged(_ n: Notification) {
         guard let a = n.userInfo?[NSWorkspace.applicationUserInfoKey] as? NSRunningApplication, a.processIdentifier != getpid() else { return }
         lastApp = a
+    }
+
+    /// Nothing of BareCut is open, and the mouse and keyboard have been still for half a minute.
+    private var isQuiet: Bool {
+        guard phase == .idle, !menuPanel.isVisible, player == nil, thumbPanel == nil, NSApp.modalWindow == nil else { return false }
+        let moves: [CGEventType] = [.mouseMoved, .leftMouseDown, .leftMouseDragged, .keyDown, .scrollWheel]
+        return moves.allSatisfy { CGEventSource.secondsSinceLastEventType(.combinedSessionState, eventType: $0) > 30 }
     }
 
     /// A screen was plugged in, unplugged or moved.
@@ -678,6 +687,7 @@ final class AppController: NSObject, NSApplicationDelegate {
 
     @objc private func tick() {
         followPointerToScreen()
+        updates?.installIfWaiting(isQuiet: isQuiet)
         if phase == .recording {
             ticks += 1
             let until = paused ? pausedSince : Date()

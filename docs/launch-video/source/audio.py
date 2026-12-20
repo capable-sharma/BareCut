@@ -10,7 +10,7 @@ VO=[
 ("n1","Point at what matters. It fades by itself.",1.02),
 ("g1","Your camera even moves out of the way.",1.04),
 ("a1","And the app you're recording?",1.02),("a2","Click it. Type in it. It just works.",1.0),
-("q1","Playing a video? Its sound goes in too.",1.04),("q2","And it dips when you talk.",1.0),
+("q1","Playing a video? Its sound goes in too.",1.04),("q2","And when you talk, it gets quiet.",1.0),
 ("k1","Press stop. It's on your Desktop.",1.02),("k2","Trim it, share it, or bin it.",1.04),("k3","Drop it in a chat, or an email.",1.04),
 ("d1","No account.",1.0),("d2","No cloud.",1.0),("d3","No time limit.",1.0),("d4","Your videos stay yours.",.98),
 ("e1","Bare Cut.",.9),("e2","Just press RECORD.",.96)]
@@ -38,7 +38,7 @@ def timeline():
     e=put('c1',S['click']+.3);e=put('c2',max(S['click']+3.9,e+.5));S['lay']=up(e+.25);S['swap']=S['lay']+2.0
     e=put('s1',S['swap']+.1);e=put('s2',up(e+.1));e=put('s3',up(e+.25));e=put('s4',up(e+.1,.25));S['pen']=up(e+.7)
     e=put('n1',S['pen']+.2);S['dodge']=up(e+.6);e=put('g1',S['dodge']+.15);S['apps']=up(e+.5)
-    e=put('a1',S['apps']+.1);e=put('a2',e+.15);S['snd']=up(e+.5);e=put('q1',S['snd']+.15);e=put('q2',e+.25);S['stop']=up(e+.7);e=put('k1',S['stop']+.15);S['edit']=up(e+.2);e=put('k2',S['edit']+.15);S['drop']=up(e+.35);e=put('k3',S['drop']+.15);S['diff']=up(max(e+.3,S['drop']+3.4))
+    e=put('a1',S['apps']+.1);e=put('a2',e+.15);S['snd']=up(e+.5);e=put('q1',S['snd']+.15);e=put('q2',e+1.25);S['stop']=up(e+2.0);e=put('k1',S['stop']+.15);S['edit']=up(e+.2);e=put('k2',S['edit']+.15);S['drop']=up(e+.35);e=put('k3',S['drop']+.15);S['diff']=up(max(e+.3,S['drop']+3.4))
     for i,n in enumerate(('d1','d2','d3')): e=put(n,S['diff']+i*1.0+.02)
     S['yours']=up(e+.1);e=put('d4',S['yours']+.15);S['end']=up(e+.4);e=put('e1',S['end']+.9);e=put('e2',e+.25);S['total']=float(up(e+2.6))
     return {'V':V,'S':{k:float(v) for k,v in S.items()}}
@@ -137,6 +137,11 @@ def mix():
     wet=np.stack([fftconvolve(vo,ir[:,c])[:N] for c in(0,1)],1);V2=vo[:,None]+wet*.5
     e=np.abs(vo);g=np.zeros(N);w=int(.02*SR);ee=np.sqrt(np.convolve(e**2,np.ones(w)/w,'same'));act=(ee>.015).astype(float);w=int(.28*SR);act=np.clip(np.convolve(act,np.hanning(w)/np.hanning(w).sum(),'same')*1.6,0,1)
     duck=1-.7*act
+    # The ducking scene: the music plays loud, drops while the voice talks, and comes back.
+    a0,a1=V['q1'][0]+V['q1'][1],S['stop'];T=np.arange(N)/SR;sm=lambda x:x*x*(3-2*x)
+    up_=sm(np.clip((T-a0-.05)/.25,0,1))*(1-sm(np.clip((T-a1+.1)/.3,0,1)));b0,b1=V['q2'][0],V['q2'][0]+V['q2'][1]
+    low=sm(np.clip((T-b0+.12)/.2,0,1))*(1-sm(np.clip((T-b1)/.45,0,1)))
+    duck=duck*(1-up_)+up_*(1.55-1.38*low)
     out=V2*1.0+mus*duck[:,None]*.56+sfx*(1-.3*act)[:,None]*.7
     out=out[:int(S['total']*SR)];f=int(.8*SR);out[-f:]*=np.linspace(1,0,f)[:,None]
     import pyloudnorm as pl

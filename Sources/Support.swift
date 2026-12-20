@@ -125,6 +125,11 @@ enum Settings {
         get { d.bool(forKey: "knowsQuit") }
         set { d.set(newValue, forKey: "knowsQuit") }
     }
+    /// Set just before an update goes in by itself, so BareCut comes back without opening its menu.
+    static var startQuietly: Bool {
+        get { d.bool(forKey: "startQuietly") }
+        set { d.set(newValue, forKey: "startQuietly") }
+    }
     static var askedForScreen: Bool {
         get { d.bool(forKey: "askedForScreen") }
         set { d.set(newValue, forKey: "askedForScreen") }

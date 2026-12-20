@@ -26,9 +26,9 @@ A small, local-only screen and camera recorder for Mac. Windows comes later. It 
 - **System sound** is off until the person turns it on, and gets quieter while they talk.
 - **Always there:** a normal app in Applications and the Dock, which can open when the Mac starts. No Terminal for users.
 - **Saving:** Desktop by default. Delete moves the video to the Trash.
-- **Updates:** BareCut looks once a day, always asks before installing, and never does anything about updates during a recording.
-- **Privacy promise:** videos, voice and camera never leave the Mac. BareCut goes online only to look for updates.
-- **Website:** flat colours from the launch film (green #0E5A4A, red #FF3B30, yellow #F0B43C, black, white), left-aligned, one typeface (Archivo). No gradients, badges or rounded-card rows. The first screen is a working demo. People never need to see GitHub.
+- **Updates:** BareCut looks once a day and updates by itself, without asking. It waits until none of its windows are open and nobody has touched the Mac for 30 seconds (`isQuiet`), and never does it during a recording. Afterwards it comes back without opening its menu.
+- **Privacy promise:** BareCut sends nothing to the internet. It only downloads new versions of itself.
+- **Website:** flat colours from the launch film (lilac #C9D1FF, yellow #FFD84D, pink #FFC7D6, red #FF3B30 for the record dot and Download, black words, white), left-aligned, one typeface (Archivo). No gradients, badges or rounded-card rows. The first screen is a working demo, with the menu behind the red dot. Pictures first, few words. Download starts the file and changes nothing on the page. Help for a Mac that does not open BareCut belongs in Questions, in a calm tone, not on the install page. People never need to see GitHub.
 - **Words in the app** are short and plain.
 
 ## 3. How to build and release
@@ -62,7 +62,7 @@ Plain Swift and AppKit. One outside library: Sparkle 2.9.4 for updates, in `Vend
 | `Panels.swift` | Menu, recording strip, area and window pickers, messages, the preview in the corner |
 | `Player.swift` | The video window: play, trim, done, delete, share |
 | `HotKeys.swift` | The shortcuts |
-| `Updates.swift` | Looks for new versions through Sparkle, and keeps quiet during recordings |
+| `Updates.swift` | Finds, downloads and installs new versions through Sparkle, in a quiet moment |
 | `Support.swift` | Log, settings, folders, windows, microphones, cameras, opening at login, heat notes |
 
 **How a recording runs**
@@ -112,7 +112,7 @@ Tested on one MacBook Air with an Apple chip, on macOS 26, with versions 0.6 to 
 
 **New in 0.9.1:** choosing between two screens works, and unplugging the recorded screen stops and saves the video (error -3815 in the log). **Not seen yet:** waiting for the macOS question. Window and Area recording have not been repeated in 0.9.1. The question comes rarely, so look in the log for "macOS asks about the screen" after it appears.
 
-**New in 0.9.2, not tested yet:** the updater. The website was checked in a browser on desktop and phone sizes.
+**New in 0.9.2, not tested yet:** the updater, which now works by itself. The website was checked in a browser on desktop and phone sizes.
 
 **Known limit:** a window that is dragged to another screen during a Window recording is not followed there.
 
