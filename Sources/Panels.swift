@@ -116,6 +116,7 @@ final class MenuView: FlippedView {
     var onOpenSettings: (() -> Void)?
     var onChooseFolder: (() -> Void)?
     var onQuit: (() -> Void)?
+    var onUpdates: (() -> Void)?
     var needsPermission = false
     static let width: CGFloat = 300
 
@@ -234,6 +235,12 @@ final class MenuView: FlippedView {
         l.target = self; l.state = AtLogin.isOn ? .on : .off
         m.addItem(l)
         m.addItem(.separator())
+        let v = NSMenuItem(title: "BareCut \(Updates.version)", action: nil, keyEquivalent: "")
+        v.isEnabled = false; m.addItem(v)
+        if onUpdates != nil {
+            let u = NSMenuItem(title: "Check for updates…", action: #selector(checkUpdates), keyEquivalent: "")
+            u.target = self; m.addItem(u)
+        }
         let q = NSMenuItem(title: "Quit BareCut", action: #selector(quitNow), keyEquivalent: "")
         q.target = self; m.addItem(q)
         m.popUp(positioning: nil, at: NSPoint(x: 0, y: 26), in: view)
@@ -241,6 +248,7 @@ final class MenuView: FlippedView {
     @objc private func pickSize(_ i: NSMenuItem) { if let r = i.representedObject as? String, let s = VideoSize(rawValue: r) { Settings.videoSize = s } }
     @objc private func toggleLogin() { AtLogin.set(!AtLogin.isOn) }
     @objc private func quitNow() { onQuit?() }
+    @objc private func checkUpdates() { onUpdates?() }
 
     private func cameraMenu(_ view: NSView) {
         let m = NSMenu()

@@ -3,8 +3,9 @@
 .DS_Store
 .w
 _to_delete/
-# Share the app through GitHub Releases, not as a file in the code
+# Only the website's copy of the app belongs in the code
 *.dmg
+!website/download/BareCut.dmg
 *.app
 # Film working files
 docs/launch-video/source/tts/
@@ -14,3 +15,6 @@ docs/launch-video/source/__pycache__/
 docs/launch-video/source/*.mp4
 docs/launch-video/source/mix.wav
 docs/launch-video/source/film.html
+# The secret half of the update key must never be here
+*secret*key*
+key.txt

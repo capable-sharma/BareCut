@@ -1,6 +1,6 @@
 # BareCut: context for continuing the work
 
-Last updated 20 December 2026, at version 0.9.1 (build 11). Update this file whenever a decision, a version or a next step changes.
+Last updated 20 December 2026, at version 0.9.2 (build 12). Update this file whenever a decision, a version or a next step changes.
 
 ## 1. What BareCut is
 
@@ -26,6 +26,9 @@ A small, local-only screen and camera recorder for Mac. Windows comes later. It 
 - **System sound** is off until the person turns it on, and gets quieter while they talk.
 - **Always there:** a normal app in Applications and the Dock, which can open when the Mac starts. No Terminal for users.
 - **Saving:** Desktop by default. Delete moves the video to the Trash.
+- **Updates:** BareCut looks once a day, always asks before installing, and never does anything about updates during a recording.
+- **Privacy promise:** videos, voice and camera never leave the Mac. BareCut goes online only to look for updates.
+- **Website:** flat colours from the launch film (green #0E5A4A, red #FF3B30, yellow #F0B43C, black, white), left-aligned, one typeface (Archivo). No gradients, badges or rounded-card rows. The first screen is a working demo. People never need to see GitHub.
 - **Words in the app** are short and plain.
 
 ## 3. How to build and release
@@ -34,16 +37,19 @@ A small, local-only screen and camera recorder for Mac. Windows comes later. It 
 | --- | --- |
 | Build and install on this Mac | Double-click `Build BareCut.command`. It writes `build.log`, installs to `/Applications`, opens the app, and copies the app's log to `app.log` while BareCut is open |
 | Make the file for friends | Double-click `Make BareCut for friends.command`. It makes `BareCut.dmg` for Apple and Intel Macs, and writes `friends.log` |
-| New version | Raise `CFBundleShortVersionString` and `CFBundleVersion` in `Info.plist` |
-| Share a version | Attach `BareCut.dmg` to a GitHub Release. Do not commit it |
+| Put a version online | Double-click `Make website files.command`, then push. It makes the download, the signed update and the update list inside `website/`. First-time setup: `docs/Put BareCut online.md` |
+| Test the updater | Double-click `Test an update.command`. It needs no website |
+| New version | Change `What is new.txt`. Raise `CFBundleShortVersionString` and `CFBundleVersion` in `Info.plist` |
 
-There is no Xcode project. The scripts call `swiftc` directly on `Sources/*.swift`, with macOS 14 as the oldest supported version and Swift 5 mode.
+There is no Xcode project. The shared steps are in `tools.sh`. The scripts call `swiftc` directly on `Sources/*.swift`, with macOS 14 as the oldest supported version and Swift 5 mode.
 
 The app is signed without an Apple account (ad-hoc), with a fixed identity rule: `identifier "app.barecut.mac"`. Because of that rule, macOS keeps the permissions after each rebuild. Keep the identifier the same. Switching to an Apple Developer ID will probably ask for the permissions once more.
 
+**The update key.** Every update is signed with a secret key. It lives only in the Keychain of the Mac where `Make website files.command` first ran, under the name `barecut`. The public half and the website address are in `update-settings.txt`, and every copy of BareCut carries them. If the secret key is lost, nobody can get updates anymore and everyone has to download the app again. `Back up update key.command` saves a copy. Never commit it and never paste it in a chat. A copy built with empty settings has its updater switched off.
+
 ## 4. How the code works
 
-Plain Swift and AppKit. No outside libraries.
+Plain Swift and AppKit. One outside library: Sparkle 2.9.4 for updates, in `Vendor` without its sandbox parts.
 
 | File | What it does |
 | --- | --- |
@@ -56,6 +62,7 @@ Plain Swift and AppKit. No outside libraries.
 | `Panels.swift` | Menu, recording strip, area and window pickers, messages, the preview in the corner |
 | `Player.swift` | The video window: play, trim, done, delete, share |
 | `HotKeys.swift` | The shortcuts |
+| `Updates.swift` | Looks for new versions through Sparkle, and keeps quiet during recordings |
 | `Support.swift` | Log, settings, folders, windows, microphones, cameras, opening at login, heat notes |
 
 **How a recording runs**
@@ -105,6 +112,8 @@ Tested on one MacBook Air with an Apple chip, on macOS 26, with versions 0.6 to 
 
 **New in 0.9.1:** choosing between two screens works, and unplugging the recorded screen stops and saves the video (error -3815 in the log). **Not seen yet:** waiting for the macOS question. Window and Area recording have not been repeated in 0.9.1. The question comes rarely, so look in the log for "macOS asks about the screen" after it appears.
 
+**New in 0.9.2, not tested yet:** the updater. The website was checked in a browser on desktop and phone sizes.
+
 **Known limit:** a window that is dragged to another screen during a Window recording is not followed there.
 
 **Not tested yet:** any other Mac, Intel Macs, macOS 14 and 15, a restart with opening at login, a one-hour recording, unplugging a camera or microphone, a full disk, and lips matching the voice at the end of a long recording. The full list is in `docs/PRD.md`.
@@ -116,13 +125,12 @@ Tested on one MacBook Air with an Apple chip, on macOS 26, with versions 0.6 to 
 
 ## 7. Next steps
 
-1. **Decide on the public download.** The plan is to attach `BareCut.dmg` to a GitHub Release and add a Download link to the README. Not agreed yet.
+1. **Test the updater** with `Test an update.command`, then put the website online (`docs/Put BareCut online.md`) and make the repository private.
 2. **One friend tests `BareCut.dmg`.** They have to say what went wrong, because the app sends nothing. Ask for one line, a screenshot, and `~/Library/Logs/BareCut.log`.
 3. **Add a "Report a problem" button** before going from 1 friend to 10. It should prepare the log, and the person chooses whether to send it.
-4. **Build the website:** one page on Vercel with the launch film, a download button, the privacy promise and the steps for opening the app.
-5. **Join Apple's developer program** (99 USD a year) before sharing outside friends. Then sign with Developer ID and have Apple check each release, so it opens without a warning.
-6. **Share it:** LinkedIn, college groups and Mac communities first. Product Hunt and Homebrew later.
-7. **Build the Windows version** once the Mac version is stable. The design stays, and the recording part is written again.
+4. **Join Apple's developer program** (99 USD a year) before sharing outside friends. Then sign with Developer ID and have Apple check each release, so it opens without a warning.
+5. **Share it:** LinkedIn, college groups and Mac communities first. Product Hunt and Homebrew later.
+6. **Build the Windows version** once the Mac version is stable. The design stays, and the recording part is written again.
 
 **Still open**
 

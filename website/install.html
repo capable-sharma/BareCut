@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Install BareCut</title>
+<meta name="claude:search" content="The page shown after clicking Download on the BareCut website. It starts the download of BareCut.dmg and shows, with drawings, how to install the Mac app and allow it once with Open Anyway.">
+<meta name="description" content="Your BareCut download starts here. Four short steps to open it the first time.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<style>
+.top{background:var(--desk);color:#fff}
+.bar{padding-block:22px}
+.top h1{font-size:clamp(44px,7.400vw,104px);line-height:.94;padding-top:clamp(28px,5vw,64px)}
+.top p{font-size:20px;max-width:56ch;padding-block:22px clamp(48px,6vw,84px)}
+.top p a{font-weight:700;text-underline-offset:4px}
+#missing{background:#000;color:#fff;padding:16px 20px;border-radius:10px;margin-block:28px 48px;max-width:62ch}
+ol{list-style:none;counter-reset:n;margin:0;padding:0}
+ol>li{counter-increment:n;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px var(--gap);align-items:center;padding-block:clamp(36px,5vw,64px);border-bottom:1px solid var(--line)}
+h2{font-size:clamp(28px,3.400vw,44px);line-height:1.05;display:flex;gap:.5em}
+h2::before{content:counter(n);color:var(--red)}
+li p{margin-top:16px;max-width:46ch;font-size:18px}
+.art{background:#dfe7e4;border-radius:12px;min-height:270px;display:grid;place-items:center;padding:28px;font-size:15px;line-height:1.35}
+.win{background:#fff;border-radius:12px;box-shadow:0 14px 40px rgba(0,0,0,.18);width:100%;max-width:420px;overflow:hidden}
+.win header{background:#eceeed;padding:11px 14px;font-weight:650;display:flex;gap:7px;align-items:center}
+.win header::before{content:"";width:11px;height:11px;border-radius:50%;background:#b4bcba;box-shadow:18px 0 #b4bcba,36px 0 #b4bcba;margin-right:44px}
+.drag{display:flex;justify-content:space-around;align-items:center;padding:30px 18px;text-align:center}
+.drag svg{width:78px;height:78px;display:block;margin:0 auto 8px}
+.drag .go{width:74px;height:26px;margin:0}
+.ask{padding:24px;text-align:center;max-width:290px}
+.ask b{display:block;font-size:16px;margin-bottom:8px}
+.ask div{display:grid;gap:8px;margin-top:18px}
+.btn{background:#e3e7e6;border-radius:8px;padding:9px 14px;font-weight:600;text-align:center;display:block;white-space:nowrap}
+.btn.yes{background:#000;color:#fff;box-shadow:0 0 0 4px var(--sun)}
+.row{display:flex;align-items:center;gap:16px;padding:18px;justify-content:space-between}
+.row+.row{border-top:1px solid var(--line)}
+.tick{flex:none;width:44px;height:26px;border-radius:13px;background:#34a853;position:relative}
+.tick::after{content:"";position:absolute;right:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#fff}
+.more{padding-block:clamp(48px,7vw,88px);display:grid;gap:14px;max-width:70ch}
+.more b{display:block;margin-top:14px;font-size:19px}
+@media(max-width:820px){ol>li{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header class="top"><div class="in">
+ <div class="bar"><a class="mark" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="#000" stroke="#fff" stroke-width="3"/><circle cx="16" cy="16" r="7.500" fill="#ff3b30"/></svg>BareCut</a></div>
+ <h1>Four steps,<br>only this once.</h1>
+ <p id="state">Your download is starting. If nothing happens, <a id="file" href="download/BareCut.dmg" download>download BareCut here</a>.</p>
+ <div id="missing" hidden>The app file is not on this website yet.</div>
+</div></header>
+<main class="in">
+<ol>
+ <li><div><h2>Put it in Applications</h2><p>Open <b>BareCut.dmg</b> in your Downloads. Drag BareCut onto the Applications folder.</p></div>
+  <div class="art"><div class="win"><header>BareCut</header><div class="drag"><div><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#000"/><circle cx="16" cy="16" r="10" fill="none" stroke="#fff" stroke-width="2.200"/><circle cx="16" cy="16" r="5.600" fill="#ff3b30"/></svg>BareCut</div><svg class="go" viewBox="0 0 74 26" aria-hidden="true"><path d="M2 13h62M54 3l12 10-12 10" fill="none" stroke="#ff3b30" stroke-width="4"/></svg><div><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M2 9a3 3 0 0 1 3-3h7l3 3h12a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3z" fill="#5aa9d6"/><path d="M16 13l5 9H11z" fill="none" stroke="#fff" stroke-width="1.800"/></svg>Applications</div></div></div></div></li>
+ <li><div><h2>Open it, then click Done</h2><p>Open BareCut from Applications. Your Mac says it could not check the app. Click <b>Done</b>, not Move to Trash.</p></div>
+  <div class="art"><div class="win ask"><b>“BareCut” Not Opened</b>Apple could not check it for malicious software.<div><span class="btn yes">Done</span><span class="btn">Move to Trash</span></div></div></div></li>
+ <li><div><h2>Click Open Anyway</h2><p>Open <b>System Settings</b>, then <b>Privacy &amp; Security</b>. Scroll down to Security and click <b>Open Anyway</b>. Your Mac asks for your password. The button stays there for about an hour.</p></div>
+  <div class="art"><div class="win"><header>Privacy &amp; Security</header><div class="row"><span>“BareCut” was blocked to protect your Mac.</span><span class="btn yes">Open Anyway</span></div></div></div></li>
+ <li><div><h2>Allow three things</h2><p>Click the red dot in the top bar. BareCut asks for your screen, camera and microphone. Allow them, then press <b>Record</b>. If BareCut’s menu shows <b>Reopen</b>, click that first.</p></div>
+  <div class="art"><div class="win"><header>Allow BareCut</header><div class="row">Screen Recording<span class="tick"></span></div><div class="row">Camera<span class="tick"></span></div><div class="row">Microphone<span class="tick"></span></div></div></div></li>
+</ol>
+<section class="more">
+ <h2 style="display:block;counter-reset:none" class="plain">Good to know</h2>
+ <div><b>No Open Anyway button?</b>Try step 2 once more, then look again. On a work Mac, your company may have turned it off. Then use your own Mac.</div>
+ <div><b>Why is there a warning at all?</b>Apple has not checked BareCut yet. Only go on if you got here from someone you trust.</div>
+ <div><b>You do this only once.</b>BareCut tells you about new versions and installs them when you say yes.</div>
+</section>
+</main>
+<style>.plain::before{display:none}</style>
+<script>
+{
+const state = document.getElementById('state'), file = document.getElementById('file');
+fetch(file.href, { method: 'HEAD' }).then(r => {
+  if (!r.ok) throw 0;
+  // Not again when the person comes back to this page to read the steps.
+  let again = false; try { again = sessionStorage.started; sessionStorage.started = 1; } catch {}
+  if (again) { state.firstChild.textContent = 'Already downloaded? Follow the steps below. If not, '; } else file.click();
+}).catch(() => { state.hidden = true; document.getElementById('missing').hidden = false; });
+}
+</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</body>
+</html>

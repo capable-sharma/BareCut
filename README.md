@@ -6,7 +6,7 @@
 
 ![The BareCut menu, and picking one window to record](docs/images/start.png)
 
-**Status:** test version 0.9.1, for macOS 14 or newer. It has run on one Mac so far (Apple chip, macOS 26).
+**Status:** test version 0.9.2, for macOS 14 or newer. It has run on one Mac so far (Apple chip, macOS 26).
 
 ## What it does
 
@@ -32,11 +32,19 @@ If the Mac blocks the build file, open Terminal, type `bash ` with a space after
 
 Double-click **Make BareCut for friends.command**. It makes `BareCut.dmg` for Apple and Intel Macs. The app is not checked by Apple yet, so each person has to allow it once. The steps are in [How to open BareCut.txt](How%20to%20open%20BareCut.txt).
 
+## Put a new version online
+
+Double-click **Make website files.command**, then push to GitHub. The steps, and the first-time setup, are in [docs/Put BareCut online.md](docs/Put%20BareCut%20online.md).
+
+To see an update happen without any website, double-click **Test an update.command**.
+
 ## Where things are
 
 | Folder or file | What it is |
 | --- | --- |
 | `Sources/` | The app's code, in Swift |
+| `website/` | The landing page, the install page and the how-to clips |
+| `tools.sh`, `Vendor/` | Shared build steps, and Sparkle, the open-source updater |
 | `CONTEXT.md` | Everything needed to continue the work: decisions, how it works, problems already solved, next steps |
 | `docs/PRD.md` and `docs/BareCut PRD.pdf` | Product requirements |
 | `docs/mockups/BareCut mockups.html` | Clickable mockups. Download the file and open it in a browser |
@@ -44,4 +52,4 @@ Double-click **Make BareCut for friends.command**. It makes `BareCut.dmg` for Ap
 
 ## Privacy
 
-BareCut sends nothing to the internet. It keeps a small log on your own Mac, in `~/Library/Logs/BareCut.log`. The log has times, errors, device names, video names and the names of apps picked in Window mode. It never has video, sound or typed text.
+BareCut never sends your videos, voice, camera or any usage data anywhere. Once a day it asks its own website if there is a newer version. It keeps a small log on your own Mac, in `~/Library/Logs/BareCut.log`. The log has times, errors, device names, video names and the names of apps picked in Window mode. It never has video, sound or typed text.

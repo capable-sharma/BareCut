@@ -56,6 +56,7 @@ final class AppController: NSObject, NSApplicationDelegate {
     private var screensAtMenu: [NSRect] = []
     /// True while the video waits for an answer to a question from macOS.
     private var waitingForMac = false
+    private var updates: Updates?
 
     // MARK: Launch
 
@@ -99,6 +100,8 @@ final class AppController: NSObject, NSApplicationDelegate {
         menuView.onOpenSettings = { [weak self] in self?.openSettings("Privacy_ScreenCapture") }
         menuView.onChooseFolder = { [weak self] in self?.chooseFolder() }
         menuView.onQuit = { [weak self] in self?.quitPressed() }
+        updates = Updates(isBusy: { [weak self] in self.map { $0.phase != .idle } ?? false })
+        if updates != nil { menuView.onUpdates = { [weak self] in self?.closeMenu(); self?.updates?.check() } }
 
         NSWorkspace.shared.notificationCenter.addObserver(self, selector: #selector(appChanged(_:)), name: NSWorkspace.didActivateApplicationNotification, object: nil)
         lastApp = NSWorkspace.shared.menuBarOwningApplication
@@ -768,6 +771,7 @@ final class AppController: NSObject, NSApplicationDelegate {
                 phase = .idle
                 if quitAfterSave { NSApp.reply(toApplicationShouldTerminate: true); return }
                 await showThumb(url)
+                updates?.recordingEnded()
                 if url.deletingLastPathComponent().path != wanted.path {
                     tell("Saved in Movies instead.", "BareCut could not save to \(wanted.lastPathComponent). Check its permission in System Settings, under Files and Folders.")
                 } else if let why { tell("Recording stopped.", why) }
@@ -775,7 +779,7 @@ final class AppController: NSObject, NSApplicationDelegate {
                 phase = .idle
                 Log.write("could not save: \(error)")
                 tell("The video could not be saved.", "\(error.localizedDescription) BareCut will try again the next time it opens.")
-                if quitAfterSave { NSApp.reply(toApplicationShouldTerminate: true) }
+                if quitAfterSave { NSApp.reply(toApplicationShouldTerminate: true) } else { updates?.recordingEnded() }
             }
         }
     }

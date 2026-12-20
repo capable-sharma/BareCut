@@ -1,0 +1,4 @@
+# Where BareCut looks for new versions, and the public half of the key that proves they are yours.
+# "Make website files.command" fills this in the first time. Both lines are safe to share. The secret half stays in your Mac's Keychain.
+SITE=""
+KEY=""
