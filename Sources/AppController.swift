@@ -50,6 +50,12 @@ final class AppController: NSObject, NSApplicationDelegate {
     private var areaScreenID: CGDirectDisplayID = 0
     private var pickedWindow: Windows.Info?
     private var quitAfterSave = false
+    /// With two or more screens: the one under the pointer while the menu is open.
+    private var chosenScreenID: CGDirectDisplayID = 0
+    private var recordedScreenID: CGDirectDisplayID = 0
+    private var screensAtMenu: [NSRect] = []
+    /// True while the video waits for an answer to a question from macOS.
+    private var waitingForMac = false
 
     // MARK: Launch
 
@@ -84,7 +90,11 @@ final class AppController: NSObject, NSApplicationDelegate {
         menuView.onMicMode = { [weak self] in self?.openMicMode() }
         menuView.onCamera = { [weak self] in self?.refreshMenu() }
         menuView.onMode = { [weak self] in self?.choose($0) }
-        menuView.onRecord = { [weak self] in self?.recordPressed() }
+        menuView.onRecord = { [weak self] in
+            guard let self else { return }
+            self.chosenScreenID = self.menuScreen.displayID
+            self.recordPressed()
+        }
         menuView.onShowLast = { [weak self] in self?.showLast() }
         menuView.onOpenSettings = { [weak self] in self?.openSettings("Privacy_ScreenCapture") }
         menuView.onChooseFolder = { [weak self] in self?.chooseFolder() }
@@ -92,6 +102,7 @@ final class AppController: NSObject, NSApplicationDelegate {
 
         NSWorkspace.shared.notificationCenter.addObserver(self, selector: #selector(appChanged(_:)), name: NSWorkspace.didActivateApplicationNotification, object: nil)
         lastApp = NSWorkspace.shared.menuBarOwningApplication
+        NotificationCenter.default.addObserver(self, selector: #selector(screensChanged), name: NSApplication.didChangeScreenParametersNotification, object: nil)
         let t = Timer(timeInterval: 0.125, target: self, selector: #selector(tick), userInfo: nil, repeats: true)
         t.tolerance = 0.02
         RunLoop.main.add(t, forMode: .common)
@@ -170,6 +181,19 @@ final class AppController: NSObject, NSApplicationDelegate {
         lastApp = a
     }
 
+    /// A screen was plugged in, unplugged or moved.
+    @objc private func screensChanged() {
+        if phase == .idle, menuPanel.isVisible, NSScreen.screens.map(\.frame) != screensAtMenu { closeMenu() }
+        guard phase == .recording else { return }
+        // Some changes look like an unplugged screen for a moment, so look again after a short wait.
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.7) { [weak self] in
+            guard let self, self.phase == .recording, NSScreen.with(id: self.recordedScreenID) == nil else { return }
+            Log.write("the recorded screen is gone, \(NSScreen.screens.count) left")
+            if let s = NSScreen.main ?? NSScreen.screens.first { self.menuScreen = s }
+            self.stopRecording(because: "The screen you were recording was disconnected. The video up to that moment is saved.")
+        }
+    }
+
     // MARK: Menu
 
     @objc private func iconClicked() {
@@ -177,7 +201,7 @@ final class AppController: NSObject, NSApplicationDelegate {
         case .recording: stopRecording()
         case .idle: menuPanel.isVisible ? closeMenu() : openMenu()
         case .saving: stillSaving()
-        case .starting: break
+        case .starting: waitingForMac = false
         }
     }
 
@@ -197,6 +221,7 @@ final class AppController: NSObject, NSApplicationDelegate {
         menuView.needsPermission = !CGPreflightScreenCaptureAccess() && Settings.askedForScreen
         let icon = statusItem.button?.window?.frame ?? .zero
         menuScreen = NSScreen.screens.first { icon.width > 0 && $0.frame.intersects(icon) } ?? NSScreen.main ?? NSScreen.screens[0]
+        screensAtMenu = NSScreen.screens.map(\.frame)
         layOutMenu()
         menuPanel.orderFrontRegardless()
         showPicker()
@@ -248,10 +273,12 @@ final class AppController: NSObject, NSApplicationDelegate {
         refreshMenu()
     }
 
+    private var chosenScreen: NSScreen { pickPanels.isEmpty ? menuScreen : NSScreen.with(id: chosenScreenID) ?? menuScreen }
+
     /// The part of the screen that will be recorded, in the Mac's own coordinates.
     private func chosenRegion() -> NSRect {
         switch Settings.mode {
-        case .screen: return menuScreen.frame
+        case .screen: return chosenScreen.frame
         case .area: return Settings.area.map { (NSScreen.with(id: areaScreenID) ?? menuScreen).cocoaRect(fromTopLeft: $0) } ?? menuScreen.frame
         case .window: return pickedWindow.map { windowRegion($0.frame) } ?? menuScreen.frame
         }
@@ -327,7 +354,17 @@ final class AppController: NSObject, NSApplicationDelegate {
     private func showPicker() {
         closePicker()
         switch Settings.mode {
-        case .screen: return
+        case .screen:
+            // With one screen there is nothing to choose. Before the first permission, the dark sheets could hide macOS's question.
+            guard NSScreen.screens.count > 1, CGPreflightScreenCaptureAccess() else { return }
+            chosenScreenID = NSScreen.underMouse.displayID
+            for s in NSScreen.screens {
+                let v = ScreenPickView(size: s.frame.size, screenID: s.displayID)
+                v.lit = s.displayID == chosenScreenID
+                v.onRecord = { [weak self] in self?.chosenScreenID = s.displayID; self?.recordPressed() }
+                v.onAway = { [weak self] in self?.closeMenu() }
+                addPicker(v, on: s)
+            }
         case .area:
             let s = menuScreen, size = s.frame.size
             areaScreenID = s.displayID
@@ -358,6 +395,16 @@ final class AppController: NSObject, NSApplicationDelegate {
         }
     }
 
+    /// The bright screen follows the pointer, but not in the middle of a drag.
+    private func followPointerToScreen() {
+        guard phase == .idle, menuPanel.isVisible, Settings.mode == .screen, !pickPanels.isEmpty, NSEvent.pressedMouseButtons == 0 else { return }
+        let id = NSScreen.underMouse.displayID
+        guard id != chosenScreenID else { return }
+        chosenScreenID = id
+        pickPanels.forEach { if let v = $0.contentView as? ScreenPickView { v.lit = v.screenID == id } }
+        showCameraBeforeRecording()
+    }
+
     private func addPicker(_ view: NSView, on s: NSScreen) {
         let p = FloatPanel(size: s.frame.size, level: .modalPanel, shadow: false)
         p.contentView = view
@@ -382,7 +429,7 @@ final class AppController: NSObject, NSApplicationDelegate {
         }
         let target: Target
         switch Settings.mode {
-        case .screen: target = .screen(menuScreen.displayID)
+        case .screen: target = .screen(chosenScreen.displayID)
         case .area:
             guard let r = Settings.area else { return }
             target = .area(areaScreenID, r)
@@ -398,6 +445,10 @@ final class AppController: NSObject, NSApplicationDelegate {
             return
         }
         let region = chosenRegion()
+        // The strip, the messages and the preview all belong on the recorded screen.
+        menuScreen = NSScreen.screens.first { $0.frame.contains(NSPoint(x: region.midX, y: region.midY)) } ?? menuScreen
+        recordedScreenID = menuScreen.displayID
+        if NSScreen.screens.count > 1 { Log.write("\(NSScreen.screens.count) screens, recording \(menuScreen.localizedName)") }
         phase = .starting
         player?.close()
         closeMenu(keepCamera: true)
@@ -446,7 +497,16 @@ final class AppController: NSObject, NSApplicationDelegate {
             r.onPreview = { [weak self] picture in self?.stage.show(picture) }
             r.onRegion = { [weak self] f in guard let self else { return }; self.stage.regionMoved(self.windowRegion(f)) }
             r.onInterrupted = { [weak self] why in self?.stopRecording(because: why) }
+            let before = Set(Windows.everything().map(\.id))
             try await r.start()
+            guard await macIsFine(r, before) else {
+                r.freeze()
+                _ = try? await r.stop()
+                cleanUp()
+                phase = .idle
+                return
+            }
+            r.release()
             recorder = r
             startedAt = Date(); ticks = 0
             paused = false; pausedSeconds = 0; micInUse = mic != nil; quietTicks = 0; voiceTicks = 0; micName = mic?.localizedName ?? ""
@@ -468,6 +528,45 @@ final class AppController: NSObject, NSApplicationDelegate {
             phase = .idle
             tell("The recording could not start.", error.localizedDescription)
         }
+    }
+
+    /// About once a month, macOS asks whether BareCut may go on seeing the screen. It asks just after the capture starts,
+    /// so the video waits a moment, and waits for the answer if the question is there. Returns false when nothing should be recorded.
+    private func macIsFine(_ r: Recorder, _ before: Set<CGWindowID>) async -> Bool {
+        var seen = Set<CGWindowID>()
+        var question: Windows.Info?
+        // On the Mac where this was measured, the question came 0.3 seconds after the first picture.
+        for _ in 0..<8 where question == nil {
+            try? await Task.sleep(nanoseconds: 100_000_000)
+            // The question grows while it opens, so each new window is measured again every time.
+            for w in Windows.everything() where !before.contains(w.id) {
+                let asks = Windows.isMacQuestion(w)
+                if seen.insert(w.id).inserted || asks { Log.write("new window while starting: \(w.app), layer \(w.layer), \(w.frame), question = \(asks)") }
+                if asks { question = w }
+            }
+        }
+        guard let q = question else {
+            if r.isGone { tell("The recording could not start.", "macOS ended it. Press Record to try again.") }
+            return !r.isGone
+        }
+        Log.write("macOS asks about the screen, the video waits")
+        let settingsApp = "com.apple.systempreferences"
+        let inSettings = NSWorkspace.shared.frontmostApplication?.bundleIdentifier == settingsApp
+        showNote("macOS is asking first", "Press Allow in its window. The recording starts right after that.", stay: true)
+        waitingForMac = true
+        let since = Date()
+        while waitingForMac, !r.isGone, Date().timeIntervalSince(since) < 120, Windows.everything().contains(where: { $0.id == q.id }) {
+            try? await Task.sleep(nanoseconds: 150_000_000)
+        }
+        let cancelled = !waitingForMac, late = Date().timeIntervalSince(since) >= 120
+        waitingForMac = false
+        hideNote()
+        // Time for the window to fade, and for System Settings to come up if that was the answer.
+        try? await Task.sleep(nanoseconds: 700_000_000)
+        let settings = !inSettings && NSWorkspace.shared.frontmostApplication?.bundleIdentifier == settingsApp
+        Log.write(String(format: "macOS question closed after %.1f s, cancelled = %@, settings = %@, capture ended = %@", Date().timeIntervalSince(since), "\(cancelled)", "\(settings)", "\(r.isGone)"))
+        if r.isGone || late { tell("The recording did not start.", "macOS wanted an answer first. Press Record again, then press Allow.") }
+        return !cancelled && !late && !settings && !r.isGone
     }
 
     // MARK: Pen, switch and camera while recording
@@ -575,6 +674,7 @@ final class AppController: NSObject, NSApplicationDelegate {
     }
 
     @objc private func tick() {
+        followPointerToScreen()
         if phase == .recording {
             ticks += 1
             let until = paused ? pausedSince : Date()
@@ -621,7 +721,7 @@ final class AppController: NSObject, NSApplicationDelegate {
         cpuBefore = now; mainBefore = main
     }
 
-    private func showNote(_ title: String, _ text: String) {
+    private func showNote(_ title: String, _ text: String, stay: Bool = false) {
         hideNote()
         let v = NoteView(title, text)
         let p = FloatPanel(size: v.frame.size, level: .statusBar)
@@ -632,6 +732,7 @@ final class AppController: NSObject, NSApplicationDelegate {
         p.setFrameOrigin(NSPoint(x: s.midX > room.midX ? s.minX - w - 10 : s.maxX + 10, y: s.maxY - v.frame.height))
         p.orderFrontRegardless()
         note = p
+        if stay { return }
         DispatchQueue.main.asyncAfter(deadline: .now() + 9) { [weak self, weak p] in
             if let self, let p, self.note === p { self.hideNote() }
         }

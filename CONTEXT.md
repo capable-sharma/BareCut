@@ -1,6 +1,6 @@
 # BareCut: context for continuing the work
 
-Last updated 20 December 2026, at version 0.9 (build 10). Update this file whenever a decision, a version or a next step changes.
+Last updated 20 December 2026, at version 0.9.1 (build 11). Update this file whenever a decision, a version or a next step changes.
 
 ## 1. What BareCut is
 
@@ -19,6 +19,7 @@ A small, local-only screen and camera recorder for Mac. Windows comes later. It 
 - **Logo:** a solid red circle inside a clean white ring, on black. Main red is #FF3B30.
 - **Screen only never turns the camera on.**
 - **Window means the whole window** the person sees, not a piece of it.
+- **Two or more screens:** in Full screen, the screen under the pointer is bright with a **Record this screen** button, and the others are dimmed. The Record button in the menu records the screen the menu is on. With one screen, nothing of this appears.
 - **Video size:** only Normal and Small.
 - **Shortcuts are fixed,** with no setting: pen Control + Command + G, switch Control + Command + E, Esc turns the pen off. They work only while recording.
 - **Side by side** shows two cards on a soft background.
@@ -60,6 +61,7 @@ Plain Swift and AppKit. No outside libraries.
 **How a recording runs**
 
 1. ScreenCaptureKit sends the screen at 30 pictures a second, with our own app left out. Only the pen's window is let back in.
+   Nothing is written during the first 0.8 seconds (`Recorder.held`). If macOS asks its question about screen access in that time, the video starts after the answer (`macIsFine`).
 2. AVFoundation sends the camera and the microphone. The microphone's times are moved onto the Mac's main clock.
 3. 30 times a second, `Painter` makes one finished picture, and AVAssetWriter adds it to a `.mov` in `~/Library/Application Support/BareCut/Working`. That file stays usable after a crash, because a piece is closed every 2 seconds.
 4. On stop, the file becomes an MP4 without losing quality, and the working file is removed.
@@ -85,11 +87,13 @@ Plain Swift and AppKit. No outside libraries.
 | Resizing the small screen went backwards | Dragging ignored which side it was on |
 | A clear sheet over the whole screen cost power | The pen's window is full size only while the pen is on |
 | The voice was missing without any warning | The check noticed only complete silence. Now a message appears after 10 seconds without a clear voice |
+| A macOS question ("requesting to bypass the system private window picker") was in the video | macOS asks this from time to time, just after the capture starts. It cannot be switched off for an app like ours. Now the video waits for the answer. There is no official way to see the question, so `Windows.isMacQuestion` looks for a new small system window in the middle of a screen |
+| Nobody could tell which screen would be recorded | It was the screen where the menu opened. Now the person sees it and can choose |
 | BareCut disappeared after quitting | It can open at login, and the first quit explains how to bring it back |
 
 ## 6. What is tested
 
-Tested on one MacBook Air with an Apple chip, on macOS 26, with versions 0.6 to 0.9:
+Tested on one MacBook Air with an Apple chip, on macOS 26, with versions 0.6 to 0.9.1:
 
 - Longest recording 13 min 31 s: 0 of 24,305 pictures lost, sound and picture the same length, Mac's heat level normal
 - Full screen, Window, Area, full-screen apps
@@ -99,7 +103,11 @@ Tested on one MacBook Air with an Apple chip, on macOS 26, with versions 0.6 to 
 - Trim, delete, Presenter Overlay, and getting a video back after a freeze
 - `BareCut.dmg` builds for both chip types, and its signature is valid
 
-**Not tested yet:** any other Mac, Intel Macs, macOS 14 and 15, a restart with opening at login, a one-hour recording, two screens, unplugging a camera or microphone, a full disk, and lips matching the voice at the end of a long recording. The full list is in `docs/PRD.md`.
+**New in 0.9.1:** choosing between two screens works, and unplugging the recorded screen stops and saves the video (error -3815 in the log). **Not seen yet:** waiting for the macOS question. Window and Area recording have not been repeated in 0.9.1. The question comes rarely, so look in the log for "macOS asks about the screen" after it appears.
+
+**Known limit:** a window that is dragged to another screen during a Window recording is not followed there.
+
+**Not tested yet:** any other Mac, Intel Macs, macOS 14 and 15, a restart with opening at login, a one-hour recording, unplugging a camera or microphone, a full disk, and lips matching the voice at the end of a long recording. The full list is in `docs/PRD.md`.
 
 **Numbers to know**
 
@@ -108,12 +116,13 @@ Tested on one MacBook Air with an Apple chip, on macOS 26, with versions 0.6 to 
 
 ## 7. Next steps
 
-1. **One friend tests `BareCut.dmg`.** They have to say what went wrong, because the app sends nothing. Ask for one line, a screenshot, and `~/Library/Logs/BareCut.log`.
-2. **Add a "Report a problem" button** before going from 1 friend to 10. It should prepare the log, and the person chooses whether to send it.
-3. **Build the website:** one page on Vercel with the launch film, a download button, the privacy promise and the steps for opening the app.
-4. **Join Apple's developer program** (99 USD a year) before sharing outside friends. Then sign with Developer ID and have Apple check each release, so it opens without a warning.
-5. **Share it:** LinkedIn, college groups and Mac communities first. Product Hunt and Homebrew later.
-6. **Build the Windows version** once the Mac version is stable. The design stays, and the recording part is written again.
+1. **Decide on the public download.** The plan is to attach `BareCut.dmg` to a GitHub Release and add a Download link to the README. Not agreed yet.
+2. **One friend tests `BareCut.dmg`.** They have to say what went wrong, because the app sends nothing. Ask for one line, a screenshot, and `~/Library/Logs/BareCut.log`.
+3. **Add a "Report a problem" button** before going from 1 friend to 10. It should prepare the log, and the person chooses whether to send it.
+4. **Build the website:** one page on Vercel with the launch film, a download button, the privacy promise and the steps for opening the app.
+5. **Join Apple's developer program** (99 USD a year) before sharing outside friends. Then sign with Developer ID and have Apple check each release, so it opens without a warning.
+6. **Share it:** LinkedIn, college groups and Mac communities first. Product Hunt and Homebrew later.
+7. **Build the Windows version** once the Mac version is stable. The design stays, and the recording part is written again.
 
 **Still open**
 

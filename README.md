@@ -6,11 +6,12 @@
 
 ![The BareCut menu, and picking one window to record](docs/images/start.png)
 
-**Status:** test version 0.9, for macOS 14 or newer. It has run on one Mac so far (Apple chip, macOS 26).
+**Status:** test version 0.9.1, for macOS 14 or newer. It has run on one Mac so far (Apple chip, macOS 26).
 
 ## What it does
 
 - Records the full screen, one window, or an area
+- With two screens, shows which one will be recorded and lets you choose
 - Five layouts: round camera, square camera, side by side, screen only, camera only
 - Switches the screen and the camera while recording (Control + Command + E)
 - Neon pen that fades by itself (Control + Command + G)

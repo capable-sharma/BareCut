@@ -310,6 +310,20 @@ enum Windows {
         let name = NSRunningApplication(processIdentifier: w.pid)?.bundleIdentifier ?? ""
         return name == "com.apple.controlcenter" || name == "com.apple.systemuiserver"
     }
+    /// Every window on screen right now, the Mac's own ones too.
+    static func everything() -> [Info] {
+        let list = CGWindowListCopyWindowInfo([.optionOnScreenOnly, .excludeDesktopElements], kCGNullWindowID) as? [[String: Any]] ?? []
+        return list.compactMap { parse($0) }.filter { $0.pid != getpid() }
+    }
+    /// True for a question from macOS itself, like "BareCut is requesting to bypass...": a small window from a part of
+    /// the system, in the middle of a screen. macOS has no official way to ask whether that question is open.
+    static func isMacQuestion(_ w: Info) -> Bool {
+        guard (200...460).contains(w.frame.width), (140...600).contains(w.frame.height),
+              displays().contains(where: { $0.contains(CGPoint(x: w.frame.midX, y: w.frame.midY)) && abs($0.midX - w.frame.midX) < 40 }) else { return false }
+        var path = [CChar](repeating: 0, count: 4_096)
+        guard proc_pidpath(w.pid, &path, UInt32(path.count)) > 0 else { return false }
+        return String(cString: path).hasPrefix("/System/Library/")
+    }
     /// For the log, when a window is picked wrongly.
     static func describe(_ pid: pid_t) -> String {
         all().filter { $0.pid == pid }.prefix(8).map { "\(Int($0.frame.minX)),\(Int($0.frame.minY)) \(Int($0.frame.width))x\(Int($0.frame.height))" }.joined(separator: " | ")

@@ -29,6 +29,8 @@ FIRST RECORDING
 GOOD TO KNOW
 
 - BareCut has no account and sends nothing to the internet.
+- About once a month your Mac may say that BareCut wants to "bypass the system private window picker". This is normal for screen recorders. Click Allow, and the recording starts.
+- With two screens, move the pointer to the one you want and click Record this screen.
 - Pen: Control + Command + G. Switch screen and camera: Control + Command + E.
 - To remove it: quit BareCut, then drag it from Applications to the Trash.
 - A work Mac may not show Open Anyway. Then your company has blocked it, so please use your own Mac.

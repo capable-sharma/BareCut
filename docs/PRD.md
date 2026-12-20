@@ -62,7 +62,7 @@ The person sees one choice at a time. The [clickable mockups](mockups/BareCut%20
 | # | Feature | How it must behave |
 | --- | --- | --- |
 | 1 | Menu | Drops down under the top bar icon, or opens from the Dock. Remembers the last choices |
-| 2 | Record area | Full screen, one whole window, or a dragged area. The outline never blocks clicks |
+| 2 | Record area | Full screen, one whole window, or a dragged area. With two or more screens, the one under the pointer stays bright and has a Record this screen button. The outline never blocks clicks |
 | 3 | Layouts | Round, square, side by side, screen only and camera only. The first three can be resized, and the screen and camera can swap. Screen only never turns the camera on |
 | 4 | The app being shown | Every click, key and scroll works while recording. BareCut never takes the typing cursor |
 | 5 | Recording strip | Dot, time, sound level, stop and pause are always visible. It warns when the microphone hears little or nothing. It can be dragged to either side, and is never in the video |
@@ -95,7 +95,7 @@ The person sees one choice at a time. The [clickable mockups](mockups/BareCut%20
 
 Build a native Mac app with Apple’s own screen recorder, because it can leave the app’s own buttons out of the video. Each step ends with a version that runs on a real Mac, and the next step starts only when that one passes.
 
-**Status on 19 December 2026:** steps 1 to 4 work on one MacBook Air with macOS 26 (version 0.8). Version 0.9 adds the Dock, opening with the Mac, and a file for friends. It still has to be tested. The longest recording so far is 13 minutes 31 seconds, with none of its 24,305 pictures lost and the Mac’s heat level normal throughout.
+**Status on 20 December 2026:** steps 1 to 4 work on one MacBook Air with macOS 26 (version 0.8). Version 0.9 adds the Dock, opening with the Mac, and a file for friends. It still has to be tested. Version 0.9.1 (20 December) lets the person choose between two screens, and stops and saves if the recorded screen is unplugged. Both worked in a test on two screens. It also waits when macOS asks about screen access, so that question stays out of the video. That part has not been seen working yet, because macOS rarely asks. The longest recording so far is 13 minutes 31 seconds, with none of its 24,305 pictures lost and the Mac’s heat level normal throughout.
 
 1. **Record the screen.** Icon, menu, record area, microphone, strip and saving. Done when a saved video plays with sound, the strip is not in it, and the app being shown never loses a click or key.
 2. **Add the camera and the switch.** Five layouts, resizing, and the live switch. Done when ten switches leave one clean video with sound in step.
@@ -116,7 +116,8 @@ Build a native Mac app with Apple’s own screen recorder, because it can leave 
 - [ ] Disk almost full: a warning, then a clean stop and save
 - [ ] Camera or microphone unplugged mid-recording
 - [ ] Permission refused: a clear message and a link to the right setting
-- [ ] Two screens, and a laptop lid closed mid-recording
+- [ ] Laptop lid closed mid-recording
+- [x] Two screens: the chosen one is recorded, and unplugging it saves the video
 - [ ] No visible slowdown in a video call or a heavy web page
 - [ ] Strip and tools missing from the video on every supported macOS version
 - [ ] Trim, delete and share work, and a deleted video can be brought back from the Trash

@@ -20,6 +20,10 @@ final class Recorder: NSObject, SCStreamOutput, SCStreamDelegate, AVCaptureAudio
     /// Set on the main thread as soon as a stop begins. After that, the stream is left alone.
     private var closing = false
     private var streamGone = false
+    /// True when macOS has already ended the capture.
+    var isGone: Bool { streamGone }
+    /// The capture runs, but nothing is written yet. This keeps a question from macOS out of the video.
+    private var held = true
     private(set) var target: Target
     private let workingURL: URL
     private let micDevice: AVCaptureDevice?
@@ -157,7 +161,7 @@ final class Recorder: NSObject, SCStreamOutput, SCStreamDelegate, AVCaptureAudio
         stream = s
         do { try await s.startCapture() } catch { session?.stopRunning(); writer?.cancelWriting(); throw error }
         startClockwork()
-        Log.write("recording \(width)x\(height), rect \(rect), mic = \(micDevice?.localizedName ?? "off"), system sound = \(mixer != nil)")
+        Log.write("capturing \(width)x\(height), rect \(rect), mic = \(micDevice?.localizedName ?? "off"), system sound = \(mixer != nil)")
     }
 
     private func makeWriter(width: Int, height: Int) throws {
@@ -245,7 +249,7 @@ final class Recorder: NSObject, SCStreamOutput, SCStreamDelegate, AVCaptureAudio
     }
 
     private func beat() {
-        guard !stopping, !frozen, !paused, !failed, screenPicture != nil else { return }
+        guard !stopping, !held, !frozen, !paused, !failed, screenPicture != nil else { return }
         ticks += 1
         writeMixedSound(upTo: CMTimeSubtract(CMTimeSubtract(CMClockGetTime(hostClock), leftOut), CMTime(value: 1, timescale: 4)), atLeast: 1_024)
         let now = CMTimeSubtract(CMClockGetTime(hostClock), leftOut)
@@ -512,6 +516,9 @@ final class Recorder: NSObject, SCStreamOutput, SCStreamDelegate, AVCaptureAudio
 
     /// How loud the microphone was just now, from 0 to 1.
     func takeLevel() -> Double { levelLock.lock(); defer { level = 0; levelLock.unlock() }; return level }
+
+    /// From here on, the video is written.
+    func release() { queue.async { self.held = false; self.screenIsNew = true } }
 
     /// Holds the last picture, so our panels can close without showing in the video.
     func freeze() { closing = true; queue.sync { frozen = true; frozenAt = CMClockGetTime(hostClock) } }

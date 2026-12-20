@@ -589,6 +589,40 @@ final class WindowPickView: FlippedView {
     }
 }
 
+/// Only with two or more screens: the screen under the pointer stays bright and can be recorded. The others are dimmed.
+final class ScreenPickView: FlippedView {
+    let screenID: CGDirectDisplayID
+    var onRecord: (() -> Void)?
+    var onAway: (() -> Void)?
+    var lit = false { didSet { if lit != oldValue { needsDisplay = true } } }
+    private var button: CGRect { CGRect(x: bounds.midX - 125, y: bounds.midY - 28, width: 250, height: 56) }
+
+    init(size: NSSize, screenID: CGDirectDisplayID) {
+        self.screenID = screenID
+        super.init(frame: NSRect(origin: .zero, size: size))
+        setAccessibilityElement(true)
+        setAccessibilityRole(.button)
+        setAccessibilityLabel("Record this screen")
+    }
+    required init?(coder: NSCoder) { nil }
+    override func draw(_ dirtyRect: NSRect) {
+        guard lit else { NSColor(white: 0, alpha: 0.55).setFill(); bounds.fill(); return }
+        // Almost clear, so clicks still reach us.
+        NSColor(white: 1, alpha: 0.01).setFill(); bounds.fill()
+        let edge = NSBezierPath(rect: bounds.insetBy(dx: 3, dy: 3)); edge.lineWidth = 6
+        Look.red.setStroke(); edge.stroke()
+        Look.red.setFill(); NSBezierPath(roundedRect: button, xRadius: 16, yRadius: 16).fill()
+        let at: [NSAttributedString.Key: Any] = [.font: NSFont.systemFont(ofSize: 18, weight: .semibold), .foregroundColor: NSColor.white]
+        let text = "●  Record this screen" as NSString, size = text.size(withAttributes: at)
+        text.draw(at: CGPoint(x: button.midX - size.width / 2, y: button.midY - size.height / 2), withAttributes: at)
+    }
+    override func mouseDown(with event: NSEvent) {}
+    override func mouseUp(with event: NSEvent) {
+        if lit, button.contains(convert(event.locationInWindow, from: nil)) { onRecord?() } else { onAway?() }
+    }
+    override func accessibilityPerformPress() -> Bool { onRecord?(); return true }
+}
+
 /// A thin line around the recorded area. Clicks pass straight through it, and it is never in the video.
 final class OutlineView: NSView {
     override func draw(_ dirtyRect: NSRect) {
