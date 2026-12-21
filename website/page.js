@@ -130,11 +130,14 @@ new IntersectionObserver(([e]) => { if (!e.isIntersecting) sound(false); }).obse
 // The camera moves aside when the pointer comes near, like in BareCut.
 const pad = $('dodge'), bub = $('bub');
 let moving = 0;
-pad.addEventListener('pointermove', e => {
+const near = e => {
   if (Date.now() < moving) return;
   const r = bub.getBoundingClientRect(), d = Math.hypot(e.clientX - (r.left + r.width / 2), e.clientY - (r.top + r.height / 2));
   if (d < r.width * .85) { bub.classList.toggle('left'); moving = Date.now() + 700; }
-});
+};
+// A mouse moves near it; on a phone or tablet, a tap near it does the same.
+pad.addEventListener('pointermove', near);
+pad.addEventListener('pointerdown', near);
 
 // Questions open and close smoothly
 const unfold = (d, on) => {
