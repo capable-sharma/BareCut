@@ -114,7 +114,7 @@ Tested on one MacBook Air with an Apple chip, on macOS 26, with versions 0.6 to 
 
 **New in 0.9.1:** choosing between two screens works, and unplugging the recorded screen stops and saves the video (error -3815 in the log). **Not seen yet:** waiting for the macOS question. Window and Area recording have not been repeated in 0.9.1. The question comes rarely, so look in the log for "macOS asks about the screen" after it appears.
 
-**New in 0.9.2, not tested yet:** the updater, which now works by itself. The website was checked in a browser on desktop and phone sizes.
+**Tested on 21 December:** the updater. In `Test an update.command` the old copy found 0.9.2, downloaded it, waited for a quiet moment, installed it and came back without its menu, all by itself in about 15 seconds. The menu also opens over full-screen Chrome again. The website was checked in a browser on desktop and phone sizes.
 
 **Known limit:** a window that is dragged to another screen during a Window recording is not followed there.
 
@@ -127,7 +127,7 @@ Tested on one MacBook Air with an Apple chip, on macOS 26, with versions 0.6 to 
 
 ## 7. Next steps
 
-1. **Test the updater** with `Test an update.command`, then put the website online (`docs/Put BareCut online.md`) and make the repository private.
+1. Put the website online (`docs/Put BareCut online.md`) and make the repository private.
 2. **One friend tests `BareCut.dmg`.** They have to say what went wrong, because the app sends nothing. Ask for one line, a screenshot, and `~/Library/Logs/BareCut.log`.
 3. **Add a "Report a problem" button** before going from 1 friend to 10. It should prepare the log, and the person chooses whether to send it.
 4. **Join Apple's developer program** (99 USD a year) before sharing outside friends. Then sign with Developer ID and have Apple check each release, so it opens without a warning.
