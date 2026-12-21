@@ -121,6 +121,11 @@ enum Settings {
         get { d.bool(forKey: "askedAboutLogin") }
         set { d.set(newValue, forKey: "askedAboutLogin") }
     }
+    /// True once the welcome window was finished or closed. Set only on Macs that started with version 0.9.3 or later.
+    static var welcomed: Bool {
+        get { d.bool(forKey: "welcomed") }
+        set { d.set(newValue, forKey: "welcomed") }
+    }
     static var knowsQuit: Bool {
         get { d.bool(forKey: "knowsQuit") }
         set { d.set(newValue, forKey: "knowsQuit") }

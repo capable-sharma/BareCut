@@ -7,9 +7,10 @@ You need macOS 14 (Sonoma) or newer.
 
 INSTALL
 
-1. Drag BareCut onto the Applications folder in this window.
+1. Open BareCut.dmg and drag BareCut onto Applications, following the arrow.
 2. Open your Applications folder and double-click BareCut.
 3. Your Mac says it could not check the app. Click Done. Do not click Move to Trash.
+   (If you opened BareCut straight from the download instead, it offers to move itself to Applications. Click Move to Applications.)
 
 
 ALLOW IT ONCE
@@ -21,9 +22,9 @@ ALLOW IT ONCE
 
 FIRST RECORDING
 
-7. Click the red dot in the top bar, then Record.
-8. Your Mac asks for Screen Recording, Camera and Microphone. Allow them. After Screen Recording, click Reopen in BareCut's menu.
-9. Click the red dot again and press Record. Your video is saved on the Desktop.
+7. A welcome window asks for the camera, the microphone and screen recording, one after another. Click Allow for each.
+8. For screen recording, your Mac opens System Settings. Turn BareCut on there. BareCut opens again by itself.
+9. Click Start recording, then Record. Your video is saved on the Desktop.
 
 
 GOOD TO KNOW

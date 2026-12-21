@@ -30,7 +30,7 @@ If the Mac blocks the build file, open Terminal, type `bash ` with a space after
 
 ## Make a file for friends
 
-Double-click **Make BareCut for friends.command**. It makes `BareCut.dmg` for Apple and Intel Macs. The app is not checked by Apple yet, so each person has to allow it once. The steps are in [How to open BareCut.txt](How%20to%20open%20BareCut.txt).
+Double-click **Make BareCut for friends.command**. It makes `BareCut.dmg` for Apple and Intel Macs. The app is not checked by Apple yet, so each person has to allow it once. Send them the steps in [How to open BareCut.txt](How%20to%20open%20BareCut.txt) with the file. The first time, your Mac may ask whether Terminal may control Finder: click OK, so the download window gets its arrow.
 
 ## Put a new version online
 

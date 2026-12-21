@@ -29,7 +29,8 @@ In Vercel, open the project, then Analytics, and click Enable. Visits to `/downl
 1. Double-click `Make website files.command`. If Apple's free tools are missing, it opens their installer. Run it again after that.
 2. Type the website address when it asks.
 3. Your Mac may ask to use a key in the Keychain. Type your Mac password and click Always Allow.
-4. Wait for DONE.
+4. Your Mac may ask whether Terminal may control Finder. Click OK. Finder lays out the download window with its arrow.
+5. Wait for DONE.
 
 **5. Save the secret key**
 

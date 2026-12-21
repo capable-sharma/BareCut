@@ -1,6 +1,6 @@
 # BareCut: context for continuing the work
 
-Last updated 20 December 2026, at version 0.9.2 (build 12). Update this file whenever a decision, a version or a next step changes.
+Last updated 21 December 2026, at version 0.9.3 (build 13). Update this file whenever a decision, a version or a next step changes.
 
 ## 1. What BareCut is
 
@@ -27,6 +27,9 @@ A small, local-only screen and camera recorder for Mac. Windows comes later. It 
 - **Always there:** a normal app in Applications and the Dock, which can open when the Mac starts. No Terminal for users.
 - **Saving:** Desktop by default. Delete moves the video to the Trash.
 - **Updates:** BareCut looks once a day and updates by itself, without asking. It waits until none of its windows are open and nobody has touched the Mac for 30 seconds (`isQuiet`), and never does it during a recording. Afterwards it comes back without opening its menu.
+- **First open (0.9.3):** a Mac that never ran BareCut (`Welcome.isNeeded`: neither `welcomed` nor `askedAboutLogin` is set) gets one welcome window that asks for camera, microphone and screen, one at a time, with ticks. For the screen, a second copy of BareCut started with `--screen-check` notices the yes, and BareCut reopens by itself. "Keep BareCut in the top bar?" is asked after the first saved video. **People who used BareCut before must never see any of this**: they already have `askedAboutLogin`, so their start is unchanged.
+- **Opened from the download:** BareCut offers "Move to Applications", copies itself there (an older copy goes to the Trash), removes the download mark, and opens the copy (`Mover`).
+- **Download window:** BareCut, a red arrow and Applications on a light background (`dmg/`), and nothing else.
 - **Privacy promise:** BareCut sends nothing to the internet. It only downloads new versions of itself.
 - **Website:** flat colours from the launch film (lilac #C9D1FF, yellow #FFD84D, pink #FFC7D6, red #FF3B30 for the record dot and Download, black words, white), left-aligned, one typeface (Archivo). No gradients, badges or rounded-card rows. The first screen is a working demo, with the menu behind the red dot. Pictures first, few words. Download starts the file and changes nothing on the page. Help for a Mac that does not open BareCut belongs in Questions, in a calm tone, not on the install page. People never need to see GitHub.
 - **Words in the app** are short and plain.
@@ -63,6 +66,7 @@ Plain Swift and AppKit. One outside library: Sparkle 2.9.4 for updates, in `Vend
 | `Player.swift` | The video window: play, trim, done, delete, share |
 | `HotKeys.swift` | The shortcuts |
 | `Updates.swift` | Finds, downloads and installs new versions through Sparkle, in a quiet moment |
+| `Welcome.swift` | The first-open window, and moving BareCut to Applications |
 | `Support.swift` | Log, settings, folders, windows, microphones, cameras, opening at login, heat notes |
 
 **How a recording runs**

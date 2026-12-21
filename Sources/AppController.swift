@@ -66,8 +66,8 @@ final class AppController: NSObject, NSApplicationDelegate {
         makeAppMenu()
         if AtLogin.runsFromDownload {
             Log.write("runs from the download: \(Bundle.main.bundlePath)")
-            tell("Move BareCut to Applications first.", "Drag BareCut into your Applications folder, then open it from there.")
-            exit(0)
+            Mover.run()
+            return
         }
         statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
         statusItem.button?.image = Look.barIcon(dotVisible: true)
@@ -124,12 +124,23 @@ final class AppController: NSObject, NSApplicationDelegate {
         // The same after an update that went in by itself.
         if Settings.startQuietly { Settings.startQuietly = false; Log.write("opened after an update, now version \(Updates.version)"); return }
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.4) { [weak self] in
-            self?.askAboutLogin()
-            self?.openMenu()
+            guard let self else { return }
+            // A Mac that never ran BareCut gets the welcome window. Everyone else gets the menu, as before.
+            if Welcome.isNeeded { self.showWelcome() } else { self.openMenu() }
         }
     }
 
-    /// Asked once, the first time BareCut opens.
+    private var welcome: Welcome?
+    private func showWelcome() {
+        let w = Welcome(onDone: { [weak self] in
+            self?.welcome = nil
+            self?.openMenu()
+        }, onReopen: { [weak self] in self?.reopen() })
+        welcome = w
+        w.show()
+    }
+
+    /// Asked once: for new people after their first saved video, so the first minute has one question less.
     private func askAboutLogin() {
         guard !Settings.askedAboutLogin else { return }
         Settings.askedAboutLogin = true
@@ -197,7 +208,7 @@ final class AppController: NSObject, NSApplicationDelegate {
 
     /// Nothing of BareCut is open, and the mouse and keyboard have been still for half a minute.
     private var isQuiet: Bool {
-        guard phase == .idle, !menuPanel.isVisible, player == nil, thumbPanel == nil, NSApp.modalWindow == nil else { return false }
+        guard phase == .idle, !menuPanel.isVisible, player == nil, thumbPanel == nil, welcome == nil, NSApp.modalWindow == nil else { return false }
         let moves: [CGEventType] = [.mouseMoved, .leftMouseDown, .leftMouseDragged, .keyDown, .scrollWheel]
         return moves.allSatisfy { CGEventSource.secondsSinceLastEventType(.combinedSessionState, eventType: $0) > 30 }
     }
@@ -799,6 +810,10 @@ final class AppController: NSObject, NSApplicationDelegate {
                 if quitAfterSave { NSApp.reply(toApplicationShouldTerminate: true); return }
                 await showThumb(url)
                 updates?.recordingEnded()
+                if !Settings.askedAboutLogin {
+                    try? await Task.sleep(nanoseconds: 1_500_000_000)
+                    if phase == .idle { askAboutLogin() }
+                }
                 if url.deletingLastPathComponent().path != wanted.path {
                     tell("Saved in Movies instead.", "BareCut could not save to \(wanted.lastPathComponent). Check its permission in System Settings, under Files and Folders.")
                 } else if let why { tell("Recording stopped.", why) }

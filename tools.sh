@@ -88,12 +88,47 @@ copy_log() {
   disown
 }
 
-# make_dmg APP OUTPUT
+# make_dmg APP OUTPUT: the file people download. Its window shows BareCut, an arrow and Applications.
+# Finder lays out the window, so the first time macOS may ask whether Terminal may control Finder. Click OK.
+# If that is refused, the file still works, only without the arrow.
 make_dmg() {
-  local box; box="$(mktemp -d)"
-  ditto "$1" "$box/BareCut.app" && ln -s /Applications "$box/Applications" && cp "How to open BareCut.txt" "$box/" \
-    && hdiutil create -volname "BareCut" -srcfolder "$box" -ov -format UDZO "$2" >> "$LOG" 2>&1
-  local ok=$?; rm -rf "$box"; return $ok
+  local box rw dev mnt name ok
+  box="$(mktemp -d)"; rw="$(mktemp -u).dmg"
+  ditto "$1" "$box/BareCut.app" && ln -s /Applications "$box/Applications" && mkdir "$box/.background" || { rm -rf "$box"; return 1; }
+  tiffutil -cathidpicheck dmg/background.png dmg/background@2x.png -out "$box/.background/background.tiff" >> "$LOG" 2>&1 \
+    || cp dmg/background.png "$box/.background/background.tiff"
+  hdiutil create -volname "BareCut" -srcfolder "$box" -size 60m -fs HFS+ -format UDRW -ov "$rw" >> "$LOG" 2>&1 || { rm -rf "$box"; return 1; }
+  rm -rf "$box"
+  local info; info="$(hdiutil attach -readwrite -noverify -noautoopen "$rw" 2>> "$LOG")" || { rm -f "$rw"; return 1; }
+  dev="$(echo "$info" | awk '/\/Volumes\//{print $1; exit}')"
+  mnt="$(echo "$info" | sed -n 's#.*\(/Volumes/.*\)$#\1#p' | head -1)"
+  name="$(basename "$mnt")"
+  echo "dmg window on $dev at $mnt" >> "$LOG"
+  osascript >> "$LOG" 2>&1 <<APPLESCRIPT || echo "Finder layout skipped, the file works without the arrow" >> "$LOG"
+tell application "Finder"
+  tell disk "$name"
+    open
+    set current view of container window to icon view
+    set toolbar visible of container window to false
+    set statusbar visible of container window to false
+    set the bounds of container window to {200, 120, 860, 548}
+    set o to the icon view options of container window
+    set arrangement of o to not arranged
+    set icon size of o to 112
+    set text size of o to 13
+    set background picture of o to file ".background:background.tiff"
+    set position of item "BareCut.app" of container window to {170, 200}
+    set position of item "Applications" of container window to {490, 200}
+    update without registering applications
+    delay 1
+    close
+  end tell
+end tell
+APPLESCRIPT
+  sync; sleep 1
+  hdiutil detach "$dev" >> "$LOG" 2>&1 || { sleep 3; hdiutil detach -force "$dev" >> "$LOG" 2>&1; }
+  hdiutil convert "$rw" -format UDZO -imagekey zlib-level=9 -ov -o "$2" >> "$LOG" 2>&1
+  ok=$?; rm -f "$rw"; return $ok
 }
 
 # make_feed FOLDER SITE ZIPNAME VERSION BUILD SIGNATURE: the small list that BareCut reads to find new versions

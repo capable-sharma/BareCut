@@ -1,5 +1,7 @@
 What people read in the update window. Change this for every new version. Only lines that start with "- " are shown.
 
+- New on a Mac: one welcome window asks for the camera, the microphone and the screen, one after another.
+- Opened from the download? BareCut moves itself to Applications.
 - BareCut now updates itself while you are not using it. Never during a recording.
 - The menu opens over full-screen apps again, like Chrome in full screen.
 - With two screens, you see which one will be recorded and can choose.

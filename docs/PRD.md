@@ -27,6 +27,8 @@ Recording a quick explanation should take one click. Today it often means signin
 
 The person sees one choice at a time. The [clickable mockups](mockups/BareCut%20mockups.html) show every screen.
 
+**0. First open.** Opened straight from the download, BareCut offers to move itself to Applications. On a Mac that never ran it, one welcome window asks for the camera, the microphone and the screen, one after another, and BareCut reopens by itself after the screen is allowed.
+
 **1. Start.** Click the red dot icon in the top bar, or the Dock icon. BareCut can open by itself when the Mac starts, so the dot is always there. A small menu drops down under the icon: what to record, the layout, the camera, the microphone, the Mac’s own sound, where to save, and Record. The last choices are already set.
 
 ![The question on the first open, and the message before quitting](images/home.png)
@@ -77,7 +79,7 @@ The person sees one choice at a time. The [clickable mockups](mockups/BareCut%20
 | 14 | Speed | Other apps must not feel slower during a recording |
 | 15 | Privacy | No account and no tracking. Sends nothing to the internet, and only downloads its own updates. Asks only for screen, camera and microphone |
 | 16 | System sound | Off until turned on. Joined with the voice in one track, and quieter while the person talks. In Window mode, only that app’s sound |
-| 17 | Always there | A normal app in Applications and the Dock. Asks once whether to open when the Mac starts. Then only the icon appears, with the camera and microphone off |
+| 17 | Always there | A normal app in Applications and the Dock. Asks once, after the first saved video, whether to open when the Mac starts. Then only the icon appears, with the camera and microphone off |
 | 18 | Never stuck | Stopping never waits forever. A video that could not be saved is kept, and finished the next time the app opens |
 | 19 | Video size | Normal or Small. Normal uses about 24 MB a minute |
 
@@ -95,7 +97,7 @@ The person sees one choice at a time. The [clickable mockups](mockups/BareCut%20
 
 Build a native Mac app with Apple’s own screen recorder, because it can leave the app’s own buttons out of the video. Each step ends with a version that runs on a real Mac, and the next step starts only when that one passes.
 
-**Status on 20 December 2026:** steps 1 to 4 work on one MacBook Air with macOS 26 (version 0.8). Version 0.9 adds the Dock, opening with the Mac, and a file for friends. It still has to be tested. Version 0.9.1 (20 December) lets the person choose between two screens, and stops and saves if the recorded screen is unplugged. Both worked in a test on two screens. It also waits when macOS asks about screen access, so that question stays out of the video. That part has not been seen working yet, because macOS rarely asks. Version 0.9.2 (20 December) updates itself while nobody is using it, and there is now a website with a download page. The updater still has to be tested. The longest recording so far is 13 minutes 31 seconds, with none of its 24,305 pictures lost and the Mac’s heat level normal throughout.
+**Status on 20 December 2026:** steps 1 to 4 work on one MacBook Air with macOS 26 (version 0.8). Version 0.9 adds the Dock, opening with the Mac, and a file for friends. It still has to be tested. Version 0.9.1 (20 December) lets the person choose between two screens, and stops and saves if the recorded screen is unplugged. Both worked in a test on two screens. It also waits when macOS asks about screen access, so that question stays out of the video. That part has not been seen working yet, because macOS rarely asks. Version 0.9.3 (21 December) adds a welcome window and moves itself to Applications. Version 0.9.2 (20 December) updates itself while nobody is using it, and there is now a website with a download page. The updater still has to be tested. The longest recording so far is 13 minutes 31 seconds, with none of its 24,305 pictures lost and the Mac’s heat level normal throughout.
 
 1. **Record the screen.** Icon, menu, record area, microphone, strip and saving. Done when a saved video plays with sound, the strip is not in it, and the app being shown never loses a click or key.
 2. **Add the camera and the switch.** Five layouts, resizing, and the live switch. Done when ten switches leave one clean video with sound in step.
