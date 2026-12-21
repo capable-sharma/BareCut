@@ -265,6 +265,13 @@ enum Windows {
         return ids.prefix(Int(count)).map { CGDisplayBounds($0) }
     }
 
+    /// True when an app on this display is in full screen. Its window then starts at the very top edge,
+    /// where a normal window can't go because the menu bar is there.
+    static func fullScreenApp(on display: CGDirectDisplayID) -> Bool {
+        let screen = CGDisplayBounds(display)
+        return all().contains { screen.contains(CGPoint(x: $0.frame.midX, y: $0.frame.midY)) && $0.frame.minY <= screen.minY + 1 && $0.frame.width >= screen.width * 0.98 }
+    }
+
     /// Some apps are built from several pieces. In full screen, Chrome's tabs, address bar and page are
     /// separate windows to macOS. This puts the pieces back together into the window the person sees.
     static func whole(_ w: Info, in list: [Info]) -> Info {

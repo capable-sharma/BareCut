@@ -1,5 +1,6 @@
 What people read in the update window. Change this for every new version. Only lines that start with "- " are shown.
 
 - BareCut now updates itself while you are not using it. Never during a recording.
+- The menu opens over full-screen apps again, like Chrome in full screen.
 - With two screens, you see which one will be recorded and can choose.
 - The Mac's own permission question stays out of your video.

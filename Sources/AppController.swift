@@ -186,6 +186,15 @@ final class AppController: NSObject, NSApplicationDelegate {
         lastApp = a
     }
 
+    /// True while BareCut is out of the Dock, so that it can show over a full-screen app.
+    private var overFullScreen = false
+    /// Back in the Dock once the menu, the recording, the corner preview and the video window are all gone.
+    private func backToDock() {
+        guard overFullScreen, phase == .idle, !menuPanel.isVisible, pickPanels.isEmpty, thumbPanel == nil, player == nil else { return }
+        overFullScreen = false
+        NSApp.setActivationPolicy(.regular)
+    }
+
     /// Nothing of BareCut is open, and the mouse and keyboard have been still for half a minute.
     private var isQuiet: Bool {
         guard phase == .idle, !menuPanel.isVisible, player == nil, thumbPanel == nil, NSApp.modalWindow == nil else { return false }
@@ -234,6 +243,13 @@ final class AppController: NSObject, NSApplicationDelegate {
         let icon = statusItem.button?.window?.frame ?? .zero
         menuScreen = NSScreen.screens.first { icon.width > 0 && $0.frame.intersects(icon) } ?? NSScreen.main ?? NSScreen.screens[0]
         screensAtMenu = NSScreen.screens.map(\.frame)
+        // macOS keeps the windows of a Dock app off another app's full-screen space, and jumps to the desktop instead.
+        // So over a full-screen app, BareCut leaves the Dock until it is done. The Dock is hidden there anyway.
+        if !overFullScreen, Windows.fullScreenApp(on: menuScreen.displayID) {
+            overFullScreen = true
+            NSApp.setActivationPolicy(.accessory)
+            Log.write("menu over a full-screen app")
+        }
         layOutMenu()
         menuPanel.orderFrontRegardless()
         showPicker()
@@ -687,6 +703,7 @@ final class AppController: NSObject, NSApplicationDelegate {
 
     @objc private func tick() {
         followPointerToScreen()
+        backToDock()
         updates?.installIfWaiting(isQuiet: isQuiet)
         if phase == .recording {
             ticks += 1

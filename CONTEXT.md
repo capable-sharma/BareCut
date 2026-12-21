@@ -87,6 +87,7 @@ Plain Swift and AppKit. One outside library: Sparkle 2.9.4 for updates, in `Vend
 | --- | --- |
 | The app froze after pressing stop | The screen stream broke at the same moment (error -3805) and macOS never answered. Now nothing changes the stream once a stop begins, and every wait has a time limit (`waitAtMost`) |
 | "Stop Sharing" in the Mac's menu showed a warning | Error -3817 means the person stopped it. It is treated as a normal stop |
+| Clicking the red dot over a full-screen app jumped to the desktop (0.9 to 0.9.2) | macOS keeps a Dock app's windows off another app's full-screen space. Over a full-screen app, BareCut leaves the Dock (`.accessory`) until the menu, recording, preview and video window are gone (`overFullScreen`, `backToDock`) |
 | Window mode picked only a part of full-screen Chrome | Chrome is made of several windows. `Windows.whole` joins them |
 | Camera settings closed our menu | Clicks on the top bar and Control Center no longer close it |
 | Presenter Overlay showed a grey picture | While it is on, our own camera steps back |
