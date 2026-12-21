@@ -26,9 +26,10 @@ xcrun swiftc "$WORK/key.swift" -o "$WORK/key" >> "$LOG" 2>&1 || stop "FAILED. Te
 TESTKEY="$("$WORK/key" "$WORK/secret.txt")"
 [ -n "$TESTKEY" ] || stop "FAILED. Tell Claude: test key is empty."
 
-# The new one: exactly what people would get.
+# The new one: exactly what people would get, but signed with the test key, like the old one.
+# (A new version must always carry the same key as the old one, or Sparkle refuses it.)
 NEW="$WORK/new/BareCut.app"
-bundle "$NEW" "$WORK/program" && set_updates "$NEW" "$SITE" "$KEY" && sign "$NEW" || stop "FAILED. Tell Claude: new copy failed."
+bundle "$NEW" "$WORK/program" && set_updates "$NEW" "$HOST" "$TESTKEY" && sign "$NEW" || stop "FAILED. Tell Claude: new copy failed."
 ditto -c -k --sequesterRsrc --keepParent "$NEW" "$WORK/web/updates/BareCut-$V.zip" >> "$LOG" 2>&1 || stop "FAILED while packing. Tell Claude."
 SIGNATURE="$("$SPARKLE/bin/sign_update" --ed-key-file "$WORK/secret.txt" "$WORK/web/updates/BareCut-$V.zip" 2>> "$LOG")"
 echo "$SIGNATURE" | grep -q 'sparkle:edSignature=.*length=' || { echo "$SIGNATURE" >> "$LOG"; stop "FAILED. Tell Claude: test signing failed."; }
@@ -61,6 +62,7 @@ for _ in $(seq 1 450); do
     codesign --verify --deep --strict "$PLACE" >> "$LOG" 2>&1 && SEAL="its signature is fine" || SEAL="but its SIGNATURE IS BROKEN, tell Claude"
     pgrep -x BareCut >/dev/null && RUNS="it opened again" || RUNS="but it DID NOT OPEN AGAIN, tell Claude"
     say ""; say "UPDATE WORKED. This Mac now has BareCut $(version "$PLACE/Contents/Info.plist"), $SEAL, and $RUNS."
+    say "Last step: double-click Build BareCut, so your normal copy is back."
     exit 0
   fi
   sleep 2
