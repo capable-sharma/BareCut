@@ -1,6 +1,6 @@
 # Launch film
 
-`BareCut launch film.mp4` is the finished film: 1 min 10 s, 1920 x 1080. It ends with "Download for Mac", so post it only once there is a download.
+`BareCut launch film.mp4` is the finished film: 1 min 15 s, 1920 x 1080. It ends with "Download for Mac", so post it only once there is a download.
 
 ## Change it
 

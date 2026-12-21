@@ -1,3 +1,4 @@
+import os
 RED='#FF3B30';INK='#0c0c14';CH='#1E2022'
 CUR='<svg class=cur width=39 height=51 viewBox="0 0 26 34"><path d="M2 2v24l6-5.500 4 9.500 5-2-4-9.500h8z" fill="#111" stroke="#fff" stroke-width="2"/></svg>'
 PEN='<svg width=20 height=20 viewBox="0 0 20 20" fill=none stroke=#fff stroke-width=1.7><path d="M3 17l1-4.200L13.400 3.400a1.800 1.800 0 0 1 2.600 0l.6.6a1.800 1.800 0 0 1 0 2.600L7.200 16z"/></svg>'
@@ -51,6 +52,7 @@ sc('click','#ffd84d',stage('cs')+tag('ct','Click.')+T('c2',0,'Now you<br>always 
 sc('lay','#c9d1ff',''.join(lay(i,n) for i,n in enumerate(('Round','Square','Side by side','Screen only','Camera only')))),
 sc('swap','#c9d1ff','<div class=lab id=la style="left:60px;top:150px">Your screen</div><div class=lab id=lb style="left:990px;top:150px">Your video</div><div class=vp id=va style="left:60px;top:250px;width:870px;height:470px">'+stage('sa')+'</div><div class=vp id=vb><img class=fc id=sf>'+stage('sb')+'</div><div class=key id=K0 style="left:725px">⌃</div><div class=key id=K1 style="left:895px">⌘</div><div class=key id=K2 style="left:1065px">E</div>'+tag('s3','Stays the same.')+tag('s4','Changes. Live.')),
 sc('pen',INK,stage('ns')+'<div class=abs id=nib style="width:30px;height:30px;margin:-15px;border-radius:50%;background:#fff;box-shadow:0 0 18px 8px #ff1493,0 0 60px 26px rgba(255,20,147,.7)"></div>'+tag('n1','Point.')),
+sc('two','#ffd84d','<style>.b5{left:50%;top:50%;transform:translate(-50%,-50%);background:#FF3B30;color:#fff;font:700 30px Inter;padding:20px 34px;border-radius:20px;white-space:nowrap}</style>'+C('t1','Two screens? Point at one.',40,96,'#0c0c14')+'<div class=abs style="left:0;top:70px;width:1920px;height:1036px">'+open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'twosec.html')).read().replace('id=m1','id=tm1').replace('id=m2','id=tm2').replace('d51','td1').replace('d52','td2').replace('b51','tb1').replace('b52','tb2').replace('id=c5c','id=tc5')+'</div>'),
 sc('dodge','#ffd84d',C('g1','It moves out of your way.',56,118,'#0c0c14')+stage('ds')),
 sc('apps','#ffc7d6',C('a1','The app you\'re recording?',56,118,'#0c0c14')+C('a2','Click it. Type in it.',56,118,'#0c0c14')+stage('as')),
 sc('snd','#ffc7d6',T('q1',0,'Its sound goes in too.','left:110px;top:70px;font-size:118px;color:#0c0c14')+T('q2',0,'You talk. It gets quiet.','left:110px;top:70px;font-size:118px;color:#0c0c14')+T('q3',0,'You stop. It comes back.','left:110px;top:70px;font-size:118px;color:#0c0c14')+SND),

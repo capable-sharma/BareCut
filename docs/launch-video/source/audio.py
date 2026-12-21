@@ -8,6 +8,7 @@ VO=[
 ("c1","Click the dot. Pick a layout. RECORD.",1.0),("c2","And now you always know it's on.",1.04),
 ("s1","Want the spotlight?",1.02),("s2","Switch!",.95),("s3","Your screen stays the same.",1.02),("s4","Your video changes. Live.",1.0),
 ("n1","Point at what matters. It fades by itself.",1.02),
+("t1","Two screens? Point at one, and press RECORD.",1.02),
 ("g1","Your camera even moves out of the way.",1.04),
 ("a1","And the app you're recording?",1.02),("a2","Click it. Type in it. It just works.",1.0),
 ("q1","Playing a video? Its sound goes in too.",1.04),("q2","And when you talk, it gets quiet.",1.0),
@@ -37,7 +38,7 @@ def timeline():
     e=put('p5',up(e+.15,.25));S['made']=up(e+.4);e=put('m1',S['made']+.15);e=put('m2',e+.25);S['click']=up(e+.5)
     e=put('c1',S['click']+.3);e=put('c2',max(S['click']+3.9,e+.5));S['lay']=up(e+.25);S['swap']=S['lay']+2.0
     e=put('s1',S['swap']+.1);e=put('s2',up(e+.1));e=put('s3',up(e+.25));e=put('s4',up(e+.1,.25));S['pen']=up(e+.7)
-    e=put('n1',S['pen']+.2);S['dodge']=up(e+.6);e=put('g1',S['dodge']+.15);S['apps']=up(e+.5)
+    e=put('n1',S['pen']+.2);S['two']=up(e+.6);e=put('t1',S['two']+.5);S['dodge']=up(e+1.6);e=put('g1',S['dodge']+.15);S['apps']=up(e+.5)
     e=put('a1',S['apps']+.1);e=put('a2',e+.15);S['snd']=up(e+.5);e=put('q1',S['snd']+.15);e=put('q2',e+1.25);S['stop']=up(e+2.0);e=put('k1',S['stop']+.15);S['edit']=up(e+.2);e=put('k2',S['edit']+.15);S['drop']=up(e+.35);e=put('k3',S['drop']+.15);S['diff']=up(max(e+.3,S['drop']+3.4))
     for i,n in enumerate(('d1','d2','d3')): e=put(n,S['diff']+i*1.0+.02)
     S['yours']=up(e+.1);e=put('d4',S['yours']+.15);S['end']=up(e+.4);e=put('e1',S['end']+.9);e=put('e2',e+.25);S['total']=float(up(e+2.6))
@@ -76,7 +77,7 @@ def mix():
         b[i:i+len(x),0]+=x*g*np.sqrt((1-p)/2)*1.414;b[i:i+len(x),1]+=x*g*np.sqrt((1+p)/2)*1.414
     W=S['wow'];E=S['end'];hz=lambda m:440*2**((m-69)/12)
     CH=[(48,[60,64,67,71]),(43,[59,62,67,74]),(45,[60,64,69,72]),(41,[60,65,69,72])]
-    zone=lambda t:'soft' if S['pain']<=t<V['p5'][0]-.1 else 'gap' if V['p5'][0]-.1<=t<S['made'] else 'pen' if S['pen']<=t<S['dodge'] else 'full'
+    zone=lambda t:'soft' if S['pain']<=t<V['p5'][0]-.1 else 'gap' if V['p5'][0]-.1<=t<S['made'] else 'pen' if S['pen']<=t<S['two'] else 'full'
     # intro
     for i in range(int(W)): 
         t=.5+i

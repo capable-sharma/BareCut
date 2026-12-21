@@ -21,8 +21,9 @@
 .bar a:hover{opacity:.55}
 .bar a.pill{background:var(--ink);color:#fff;border-radius:10px;padding:9px 16px}
 .bar a.pill:hover{opacity:1;background:var(--red)}
-.say{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px var(--gap);align-items:end;padding-block:clamp(20px,3.2vh,40px) clamp(18px,2.600vh,30px)}
-h1{font-size:clamp(46px,min(7vw,10vh),104px);line-height:.92}
+.hero{display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1.6fr);gap:clamp(24px,3.500vw,56px);align-items:center;min-height:calc(100svh - 62px);padding-block:clamp(20px,4vh,48px)}
+.say{display:grid;gap:0}
+h1{font-size:clamp(46px,5.200vw,84px);line-height:.92;margin-bottom:22px}
 .say p{font-size:clamp(17px,1.5vw,20px);line-height:1.4;margin-bottom:16px}
 .say .get{font-size:19px;padding:15px 22px}
 .say small{display:block;margin-top:12px;font-size:15px}
@@ -37,7 +38,7 @@ h1{font-size:clamp(46px,min(7vw,10vh),104px);line-height:.92}
   </nav>
 </div></div>
 <header class="top" id="top">
- <div class="in">
+ <div class="in hero">
   <div class="say">
    <h1>Just press record.</h1>
    <div>
@@ -46,11 +47,10 @@ h1{font-size:clamp(46px,min(7vw,10vh),104px);line-height:.92}
     <small>Free, for macOS 14 or newer. <a href="install.html">How to install it</a></small>
    </div>
   </div>
- </div>
 
 <style>
-.try{background:linear-gradient(var(--lilac) 62%,#fff 62%)}
-.demo{max-width:min(100%,calc((100svh - 62px - 13.5vh - min(7vw,10vh)*1.84 - 80px) * 1440 / 776));margin-inline:auto}
+.try{min-width:0}
+.demo{max-width:min(100%,calc((100svh - 62px - 150px) * 1440 / 776));margin-inline:auto}
 .mac{position:relative;aspect-ratio:1440/776;background:var(--deep);border-radius:clamp(10px,1.4vw,18px);overflow:hidden;container-type:inline-size;box-shadow:0 0 0 clamp(5px,.8vw,10px) #000;user-select:none;-webkit-user-select:none}
 .mac video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
 .mac .pic{position:absolute;overflow:hidden;z-index:1;transition:left .5s cubic-bezier(.3,.9,.3,1),top .5s cubic-bezier(.3,.9,.3,1),width .5s cubic-bezier(.3,.9,.3,1),height .5s cubic-bezier(.3,.9,.3,1),border-radius .5s,opacity .3s}
@@ -96,16 +96,16 @@ h1{font-size:clamp(46px,min(7vw,10vh),104px);line-height:.92}
 .menu p span{color:#c5cbcd}
 .menu .rec{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin-top:8px;border:0;background:var(--red);border-radius:10px;height:46px;font-size:16px;font-weight:700;cursor:pointer}
 .menu .rec::before{content:"";width:13px;height:13px;border-radius:50%;background:#fff}
-.hint{padding-block:18px 0;font-size:17px;color:var(--soft);max-width:68ch}
+.hint{padding-block:16px 0;font-size:15px;color:var(--soft);max-width:68ch;margin-inline:auto}
 .hint b{color:#000}
 @media(max-width:820px){
- .try{background:linear-gradient(var(--lilac) 45%,#fff 45%)}
+ .hero{grid-template-columns:minmax(0,1fr);min-height:0}
  .menu{right:0;left:0;margin:auto}
  .demo .strip{position:static;display:flex;justify-content:center;align-items:center;gap:10px;margin-top:18px;border-radius:38px;padding:10px 14px}
  .strip span{display:none}
 }
 </style>
- <div class="try"><div class="in">
+ <div class="try">
   <div class="demo" id="demo" style="position:relative">
    <div class="mac" id="mac">
     <div class="pic big" id="scr"><video src="video/screen.mp4" poster="video/screen.jpg" muted loop playsinline preload="auto"></video></div>
@@ -129,12 +129,13 @@ h1{font-size:clamp(46px,min(7vw,10vh),104px);line-height:.92}
    </div>
   </div>
   <p class="hint"><b>Go on, try it.</b> Click the red dot in the top bar, draw with the pen, drag the camera. Nothing is recorded here.</p>
- </div></div>
+ </div>
+ </div>
 </header>
 
 <main>
 <style>
-.how{padding-block:clamp(72px,10vw,136px)}
+.how{padding-block:clamp(72px,10vw,136px) 0}
 .how h2{margin-bottom:clamp(28px,4vw,52px)}
 .lesson{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,9fr);gap:var(--gap);align-items:start}
 .steps{list-style:none;margin:0;padding:0;border-top:2px solid #000}
@@ -169,23 +170,19 @@ h1{font-size:clamp(46px,min(7vw,10vh),104px);line-height:.92}
 </div></section>
 
 <style>
-.no{border-block:1px solid var(--line)}
-.no .in{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap);padding-block:clamp(36px,4.500vw,56px)}
-.no .in>div{display:flex;align-items:center;gap:18px}
-.no b{font-size:clamp(24px,2.300vw,32px);font-weight:760;font-stretch:110%;letter-spacing:-.025em;line-height:1.05}
-.no i{flex:none;width:64px;height:64px;border-radius:16px;display:grid;place-items:center;font-style:normal}
-.no svg{width:34px;height:34px;fill:none;stroke:#0c0c14;stroke-width:2.200;stroke-linecap:round;stroke-linejoin:round}
-.no .k1{background:var(--pink)}.no .k2{background:var(--lilac)}.no .k3{background:var(--sun)}
-@media(max-width:820px){.no .in{grid-template-columns:minmax(0,1fr);gap:22px}}
+.no{padding-block:clamp(40px,6vw,80px) 0}
+.no .pane{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap);padding:clamp(28px,4vw,52px) clamp(24px,4vw,56px);border-radius:26px}
+.no b{font-size:clamp(30px,3.300vw,48px);white-space:nowrap;font-weight:780;font-stretch:112%;letter-spacing:-.035em;line-height:.95}
+.no b::after{content:".";color:var(--red)}
+@media(max-width:820px){.no .pane{grid-template-columns:minmax(0,1fr);gap:14px}.no b{white-space:normal}}
 </style>
-<section class="no" aria-label="What BareCut does not need"><div class="in">
- <div><i class="k1"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="11" r="5"/><path d="M6 27c1.500-5 5.500-8 10-8s8.500 3 10 8M4 4l24 24"/></svg></i><b>No account</b></div>
- <div><i class="k2"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M9 24h14a5 5 0 0 0 .6-10A7.500 7.500 0 0 0 9.200 13 5.500 5.500 0 0 0 9 24zM4 4l24 24"/></svg></i><b>No cloud</b></div>
- <div><i class="k3"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M9.500 16c0-3 2-5 4.500-5 4.500 0 7.500 10 12 10 2.500 0 4.500-2 4.500-5s-2-5-4.500-5c-4.500 0-7.500 10-12 10-2.500 0-4.500-2-4.500-5z" transform="translate(-4 0)"/></svg></i><b>No time limit</b></div>
-</div></section>
+<section class="no" aria-label="What BareCut does not need"><div class="in"><div class="pane">
+ <b>No account</b><b>No cloud</b><b>No time limit</b>
+</div></div></section>
 
 <style>
-.film{padding-block:clamp(64px,9vw,120px)}
+.film{padding-block:clamp(40px,6vw,80px) 0}
+.film .pane{border-radius:26px;padding:clamp(24px,3.500vw,48px);display:grid;gap:clamp(20px,2.500vw,32px)}
 .film .in{display:grid;gap:clamp(24px,3vw,40px)}
 .film video{width:100%;aspect-ratio:16/9;border-radius:18px;background:#0c0c14}
 .play{position:relative}
@@ -195,10 +192,10 @@ h1{font-size:clamp(46px,min(7vw,10vh),104px);line-height:.92}
 .play button:hover b{background:var(--red)}
 .play b::before{border-left-color:#fff!important}
 </style>
-<section class="film"><div class="in">
+<section class="film"><div class="in"><div class="pane">
  <h2>Why BareCut exists</h2>
- <div class="play" id="film"><video src="video/film.mp4" poster="video/film.jpg" preload="none" playsinline></video><button aria-label="Play the film, 1 min 10 s"></button></div>
-</div></section>
+ <div class="play" id="film"><video src="video/film.mp4" poster="video/film.jpg" preload="none" playsinline></video><button><b>Play the film, 1 min 15 s</b></button></div>
+</div></div></section>
 
 <style>
 .way h2{padding-block:clamp(48px,6vw,88px) clamp(24px,3vw,40px)}
@@ -206,12 +203,18 @@ h1{font-size:clamp(46px,min(7vw,10vh),104px);line-height:.92}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(14px,2vw,24px)}
 .two>div{border-radius:22px;padding:clamp(22px,2.800vw,38px);display:grid;gap:22px;align-content:start}
 .two .t{background:var(--sun)}.two .a{background:var(--lilac)}
-.two .head{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:52px}
+.two .head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;min-height:52px}
 .two video{width:100%;aspect-ratio:1440/776;border-radius:14px}
 .hear{flex:none;display:inline-flex;align-items:center;gap:10px;border:0;border-radius:12px;background:#0c0c14;color:#fff;font-weight:700;font-size:17px;padding:12px 18px;cursor:pointer}
 .hear:hover{background:#3a3b4a}
 .hear svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.200;stroke-linecap:round;stroke-linejoin:round}
 .hear[aria-pressed=true]{background:var(--red)}
+.tip{flex:none;font-weight:650;font-size:14px;background:rgba(255,255,255,.6);border-radius:10px;padding:8px 12px}
+.dodge{position:relative;aspect-ratio:1440/776;border-radius:14px;overflow:hidden;container-type:inline-size}
+.dodge>img{width:100%;height:100%;object-fit:cover}
+.dodge .bub{position:absolute;width:19cqw;height:19cqw;border-radius:50%;overflow:hidden;top:calc(100% - 22cqw);left:78cqw;box-shadow:0 0 0 .5cqw #fff,0 1.500cqw 4cqw rgba(0,0,0,.35);transition:left .55s cubic-bezier(.3,1.300,.4,1)}
+.dodge .bub.left{left:3cqw}
+.dodge .bub video{width:100%;height:100%;object-fit:cover}
 @media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="way">
@@ -219,12 +222,12 @@ h1{font-size:clamp(46px,min(7vw,10vh),104px);line-height:.92}
  <div class="two">
   <div class="t"><div class="head"><h3>You talk. The music gets quiet.</h3><button class="hear" id="hear" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4zM17 9c1.500 1.800 1.500 4.200 0 6M20 6c3 3.600 3 8.400 0 12"/></svg><span>Hear it</span></button></div>
   <video id="duck" src="video/sound.mp4" poster="video/sound.jpg" data-loop muted loop playsinline preload="metadata" aria-label="A video plays loudly. When a person talks, its sound drops. When they stop, it comes back."></video></div>
-  <div class="a"><div class="head"><h3>The camera moves aside.</h3></div><video src="video/aside.mp4" poster="video/aside.jpg" data-loop muted loop playsinline preload="none" aria-label="The pointer comes near the round camera, and the camera moves to the other corner"></video></div>
+  <div class="a"><div class="head"><h3>The camera moves aside.</h3><span class="tip">Bring your pointer to it</span></div><div class="dodge" id="dodge"><img src="video/screen.jpg" alt="A sample dashboard"><div class="bub" id="bub"><video src="video/camera.mp4" poster="video/camera.jpg" muted loop playsinline preload="none" data-loop aria-label="Your camera"></video></div></div></div>
  </div></div>
 </section>
 
 <style>
-.ask{padding-block:clamp(72px,10vw,136px)}
+.ask{padding-block:clamp(56px,7vw,96px) clamp(32px,4vw,56px)}
 .ask .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,9fr);gap:var(--gap)}
 .ask details{border-top:1px solid var(--line)}
 .ask details:first-child{border-top:2px solid #000}
@@ -251,17 +254,21 @@ h1{font-size:clamp(46px,min(7vw,10vh),104px);line-height:.92}
 </main>
 
 <style>
-footer{background:var(--lilac);margin-top:clamp(48px,7vw,96px)}
+footer{background:var(--lilac)}
 .last{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:24px;padding-block:clamp(40px,5vw,64px)}
 .last p{font-size:clamp(34px,4.600vw,64px);font-weight:760;font-stretch:112%;letter-spacing:-.035em;line-height:.95}
 .end{padding-bottom:18px}
 .end>div{display:flex;flex-wrap:wrap;gap:6px 24px;align-items:center;padding:10px 18px;font-size:15px;background:rgba(255,255,255,.45);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.7);border-radius:14px}
-.end .mark{margin-right:auto;font-size:17px}.end .mark svg{width:22px;height:22px}
+.end>div{display:grid!important;grid-template-columns:1fr auto 1fr}
+.end .mark{font-size:17px;justify-self:start}
+.end .who{justify-self:center;font-weight:650}
+.end nav{justify-self:end;display:flex;gap:22px}
+@media(max-width:620px){.end>div{grid-template-columns:1fr;justify-items:center}.end .mark,.end nav{justify-self:center}}.end .mark svg{width:22px;height:22px}
 .end a:not(.mark){padding-block:6px;text-decoration:none}.end a:not(.mark):hover{opacity:.55}
 </style>
 <footer>
  <div class="in last"><p>One click, and you are on.</p><a class="get" href="download/BareCut.dmg" download data-get>Download for Mac</a></div>
- <div class="in end"><div><a class="mark" href="#top"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="#000" stroke="#fff" stroke-width="3"/><circle cx="16" cy="16" r="7.500" fill="#ff3b30"/></svg>BareCut</a><a href="install.html">How to install it</a><a href="#questions">Questions</a><span>Created by capable_sharma</span></div></div>
+ <div class="in end"><div><a class="mark" href="#top"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="#000" stroke="#fff" stroke-width="3"/><circle cx="16" cy="16" r="7.500" fill="#ff3b30"/></svg>BareCut</a><span class="who">capable_sharma</span><nav aria-label="Footer"><a href="install.html">How to install it</a><a href="#questions">Questions</a></nav></div></div>
 </footer>
 
 <script src="page.js"></script>

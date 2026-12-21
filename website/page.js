@@ -127,6 +127,15 @@ const sound = on => { duck.muted = !on; hear.setAttribute('aria-pressed', on); h
 hear.onclick = () => { const on = duck.muted; sound(on); if (on) { duck.currentTime = 0; play(duck); } };
 new IntersectionObserver(([e]) => { if (!e.isIntersecting) sound(false); }).observe(duck);
 
+// The camera moves aside when the pointer comes near, like in BareCut.
+const pad = $('dodge'), bub = $('bub');
+let moving = 0;
+pad.addEventListener('pointermove', e => {
+  if (Date.now() < moving) return;
+  const r = bub.getBoundingClientRect(), d = Math.hypot(e.clientX - (r.left + r.width / 2), e.clientY - (r.top + r.height / 2));
+  if (d < r.width * .85) { bub.classList.toggle('left'); moving = Date.now() + 700; }
+});
+
 // Questions open and close smoothly
 const unfold = (d, on) => {
   const box = d.lastElementChild, from = d.open ? box.offsetHeight : 0;

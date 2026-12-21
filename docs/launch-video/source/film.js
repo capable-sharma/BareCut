@@ -80,6 +80,11 @@ swap(t){const u=t-S.swap,h=v('s2')-.02,m=io(pr(t,h,.5)),g=io(pr(t,v('s4')+.3,.55
 pen(t){const u=t-S.pen,a=v('n1'),z=1.45+u*.04,f=1-pr(t,a+2.15,.6);mac('ns',{app:['dash',35],strip:{t:26+u,pen:1,tools:1}});const p1=dr(inks.ns[0],sm(pr(t,a+.15,.7))),p2=dr(inks.ns[1],sm(pr(t,a+1.15,.45)));inks.ns.forEach(g=>g.style.opacity=f);view('ns',700,660,z);
   const x0=[900,560],w=pr(t,a+.85,.3);let p=t<a+.15?[mix(x0[0],690,sm(pr(u,0,.35))),mix(x0[1],678,sm(pr(u,0,.35)))]:t<a+.85?[p1.x,p1.y]:t<a+1.15?[mix(668,78,sm(w)),mix(688,462,sm(w))]:[p2.x,p2.y];st($('nib'),{left:960+(p[0]-700)*z+'px',top:540+(p[1]-660)*z+'px'});
   if(t<a+1.1)tag('n1',t,a+.1,undefined,'Point.');else tag('n1',t,a+1.1,undefined,'It fades.')},
+two(t){const L=S.dodge-S.two,u=.4+(t-S.two)*6/L;say('t1',t);
+ const P=[[0,1300,560],[.6,1300,560],[1.7,420,620],[2.9,470,560],[4,1400,520],[5.1,1440,478],[8,1440,478]];let a=P[0],b=P[0];for(let i=0;i<P.length-1;i++)if(u>=P[i][0]){a=P[i];b=P[i+1]}const ee=sm(pr(u,a[0],b[0]-a[0]||1)),px=mix(a[1],b[1],ee),r=px>905,rec=u>5.4,pq=x=>{const i=Math.min(x*30,252);return i<126?i:252-i};
+ mac('t5a',{app:['notes',150],bc:1});mac('t5b',{app:['dash',rec?pq(u-5.4):0],bub:[1745,800,240,240,120],bo:r?1:0,cam:['b',2+u],strip:rec?{t:u-5.4,tools:1}:0,cur:0});view('t5a',960,518,764/1920,382,232);view('t5b',960,518,884/1920,442,248);
+ [['td1','tb1',!r],['td2','tb2',r]].forEach(([d,b,on])=>{st($(d),{background:rec?'rgba(0,0,0,0)':on?'transparent':'rgba(0,0,0,.62)',border:on&&!rec?'9px solid #FF3B30':'0 solid'});op(b,on&&!rec?1:0)});
+ $('tb2').style.filter=`brightness(${1-.25*hit(u,5.2)})`;const c=$('tc5');if(!c.innerHTML)c.innerHTML=$('t5a').querySelector('.cur').outerHTML;const k=c.firstChild;st(k,{left:px+'px',top:mix(a[2],b[2],ee)+'px',opacity:1,visibility:'visible',transform:`scale(${1.25-.25*hit(u,5.2)})`})},
 dodge(t){const u=t-S.dodge,p=sm(pr(u,.15,.9)),m=spring(pr(u,.85,.8)),c=[mix(900,1735,p),mix(520,790,p)];mac('ds',{app:['dash',126],cur:c,bub:ml(R,LF,m),cam:['b',7+u],strip:{t:31+u}});const z=.835+.02*u;view('ds',960,0,z,960,215);say('g1',t)},
 apps(t){const u=t-S.apps,n=t>=v('a2')-.1,w=t-v('a2')+.1;say('a1',t,'a1',{end:v('a2')-.3});say('a2',t);op('a1',n?0:1);op('a2',n?1:0);
   if(!n){const i=12+Math.min(u*38,38);mac('as',{app:['dash',i],cur:[...dcur(i),hit(u,.85)],bub:LF,cam:['b',9.5+u],strip:{t:34+u}});view('as',960,0,.835,960,215)}
@@ -100,9 +105,9 @@ diff(t){[1,2,3].forEach(i=>{const a=v('d'+i)-.08,e=$(`d${i}b`),p=out(pr(t,a,.28)
 yours(t){const u=t-S.yours;[0,1,2].forEach(i=>{const e=$('f'+i),b=back(pr(u,i*.12,.4));st(e,{left:260+i*500+'px',top:190+'px'});e.style.transform=`translateY(${(1-b)*-600}px) rotate(${(1-b)*12}deg)`;i==1?app(q(e,'.ta'),'notes',200):app(q(e,'.ta'),i?'code':'dash',i?45:60);cam(q(e,'.tc'),'a',4+i*4)});say('d4',t)},
 end(t){const u=t-S.end,p=spring(pr(u,.1,.7)),bl=((u)%1)<.55?1:.75;circ($('er'),960,330,170*p);circ($('ed'),960,330,(98+(u<.5?0:4*Math.exp(-(u-.5)*5)*18*0))*spring(pr(u,.4,.6)));$('ed').style.opacity=mix(1,bl,cl(u-1));say('e1',t);say('e2',t);const c=pr(t,ve('e2')+.35,.4);op('cta',cl(c*4));$('cta').style.transform=`scale(${mix(.5,1,back(c))})`}
 };
-const O=['hook','wow','pain','made','click','lay','swap','pen','dodge','apps','snd','stop','edit','drop','diff','yours','end'];
+const O=['hook','wow','pain','made','click','lay','swap','pen','two','dodge','apps','snd','stop','edit','drop','diff','yours','end'];
 // Scenes slide into each other: the new one comes in over the old one, which keeps moving.
-const AX={pain:'y',made:'c',click:'x',lay:'y',swap:'x',pen:'x',dodge:'y',apps:'x',snd:'x',stop:'y',edit:'x',drop:'x',diff:'y',yours:'y',end:'c'},PRE=.2,POST=.36;
+const AX={pain:'y',made:'c',click:'x',lay:'y',swap:'x',pen:'x',two:'y',dodge:'x',apps:'x',snd:'x',stop:'y',edit:'x',drop:'x',diff:'y',yours:'y',end:'c'},PRE=.2,POST=.36;
 window.frame=async t=>{wait=[];let i=0;O.forEach((n,j)=>{if(t>=S[n]-1e-6)i=j});let a=i,b=-1,at0=0;
   if(O[i+1]&&AX[O[i+1]]&&t>=S[O[i+1]]-PRE){b=i+1;at0=S[O[b]]-PRE}else if(AX[O[i]]&&t<S[O[i]]+POST){a=i-1;b=i;at0=S[O[i]]-PRE}
   O.forEach((n,j)=>{st($(n),{display:j===a||j===b?'block':'none',transform:'none',clipPath:'none',zIndex:j===b?2:1,filter:'none'})});
