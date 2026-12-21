@@ -58,13 +58,7 @@ document.querySelectorAll('[data-what]').forEach(b => { b.onclick = () => docume
 $('rec').onclick = () => { open(false); if (done) $('stop').click(); else { seconds = 0; clock(); run(true); } };
 document.addEventListener('pointerdown', e => { if (!menu.contains(e.target) && !dot.contains(e.target)) open(false); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && menu.classList.contains('open')) { open(false); dot.focus(); } });
-let long = 3 * 3600 + 7 * 60 + 42;
-const two = n => String(n).padStart(2, '0');
-setInterval(() => {
-  if (document.hidden) return;
-  if (running) { seconds++; clock(); }
-  if (!calm) { long++; $('runs').textContent = Math.floor(long / 3600) + ':' + two(Math.floor(long / 60) % 60) + ':' + two(long % 60); }
-}, 1000);
+setInterval(() => { if (running && !document.hidden) { seconds++; clock(); } }, 1000);
 
 // Drag the small picture
 mac.addEventListener('pointerdown', e => {
@@ -108,8 +102,8 @@ narrow.addEventListener('change', park); park();
 run(!calm);
 
 // How-to clips: one fades into the next, until the person pauses. Two players take turns, so there is never a gap.
-const steps = [...document.querySelectorAll('#steps button')], hold = $('hold'), reel = [...hold.parentElement.querySelectorAll('video')];
-let step = 0, seen = false, held = calm, front = 0;
+const steps = [...document.querySelectorAll('#steps button')], reel = [...document.querySelectorAll('.show video')];
+let step = 0, seen = false, front = 0;
 const load = (v, i) => { const n = steps[i].dataset.clip; if (v.dataset.n === n) return; v.dataset.n = n; v.poster = `video/${n}.jpg`; v.src = `video/${n}.mp4`; v.preload = 'auto'; v.load(); };
 const go = (i, start) => {
   if (i === step) { reel[front].currentTime = 0; if (start) play(reel[front]); return; }
@@ -120,12 +114,10 @@ const go = (i, start) => {
   ready ? swapIn() : now.addEventListener('canplay', swapIn, { once: true });
   if (start) play(now);
 };
-const label = () => hold.setAttribute('aria-label', held ? 'Play' : 'Pause');
-steps[0].setAttribute('aria-current', 'true'); reel[0].dataset.n = 'start'; label();
-steps.forEach((b, i) => { b.onclick = () => { held = false; label(); go(i, true); }; });
-hold.onclick = () => { held = !held; label(); held ? reel[front].pause() : play(reel[front]); };
-reel.forEach(v => v.addEventListener('ended', () => { if (v === reel[front] && !held) go((step + 1) % steps.length, true); }));
-new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (seen) load(reel[1 - front], (step + 1) % steps.length); if (held) return; seen ? play(reel[front]) : reel[front].pause(); }, { threshold: .4 }).observe(hold.parentElement);
+steps[0].setAttribute('aria-current', 'true'); reel[0].dataset.n = 'start';
+steps.forEach((b, i) => { b.onclick = () => go(i, true); });
+reel.forEach(v => v.addEventListener('ended', () => { if (v === reel[front]) go((step + 1) % steps.length, true); }));
+new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (seen) load(reel[1 - front], (step + 1) % steps.length); if (calm) return; seen ? play(reel[front]) : reel[front].pause(); }, { threshold: .4 }).observe(reel[0].parentElement);
 new IntersectionObserver(([e]) => { if (running) films.forEach(v => e.isIntersecting ? play(v) : v.pause()); }).observe(mac);
 
 // The moving pictures further down play while they are on the screen.

@@ -15,7 +15,7 @@ X='''
 <section id=c7 style="background:#c9d1ff">%s</section>
 <section id=c8 style="background:#ffd84d">%s</section>
 <section id=c9 style="background:#c9d1ff"><div class=lab style="left:60px;top:80px;color:#0c0c14">On your screen</div><div class=lab style="left:990px;top:80px;color:#0c0c14">In the video</div><div class=vp style="left:60px;top:190px;width:870px;height:760px">%s</div><div class=vp style="left:990px;top:190px;width:870px;height:760px">%s</div></section>
-<section id=c10 style="background:#ffc7d6"><div class=abs id=sndbox style="left:0;top:-95px;width:1920px;height:1080px">%s</div></section>
+<section id=c10 style="background:#ffd84d"><style>#c10 #l1b{background:#3f51d8!important}</style><div class=abs id=sndbox style="left:0;top:-95px;width:1920px;height:1080px">%s</div></section>
 <style>.lab{color:#0c0c14!important}.b5{left:50%%;top:50%%;transform:translate(-50%%,-50%%);background:#FF3B30;color:#fff;font:700 30px Inter;padding:20px 34px;border-radius:20px;white-space:nowrap}#d51,#d52{box-sizing:border-box}</style>
 '''%(*[page.stage(i) for i in('g1s','g3a','g3b','g4','g5a','g5b','g6a','g6x','g7','g8','g9a','g9b')],page.SND)
 i=src.index('snd(t){');SNDJS='const FS={'+src[i:src.index('\nstop(t){')]+'};document.getElementById("snd").remove();'
